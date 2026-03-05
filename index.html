@@ -1,1670 +1,1520 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UNICEF CREW — A안 연출감독 워크플로우</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg: #F5F2EB;
-  --surface: #EEEAE0;
-  --surface2: #E5E0D4;
-  --ink: #1A1A1A;
-  --ink-dim: #6A6458;
-  --ink-faint: #A09888;
-  --unicef: #1CABE2;
-  --unicef-dark: #0E7BAA;
-  --unicef-pale: #E8F6FD;
-  --gold: #C8960A;
-  --gold-pale: #FDF6E0;
-  --red: #C83030;
-  --green: #2A7A3A;
-  --border: #D8D2C4;
-  --border2: #C8C0B0;
-  --white: #FFFFFF;
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-body {
-  font-family: 'Noto Sans KR', sans-serif;
-  background: var(--bg);
-  color: var(--ink);
-  min-height: 100vh;
-}
-
-/* Top bar */
-.topbar {
-  background: var(--ink);
-  color: var(--white);
-  padding: 10px 32px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.topbar-left {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.tb-agency {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 1.1rem;
-  letter-spacing: 2px;
-  color: var(--bg);
-}
-
-.tb-divider { width: 1px; height: 16px; background: #444; }
-
-.tb-project {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.65rem;
-  color: var(--unicef);
-  letter-spacing: 1px;
-}
-
-.tb-date {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.62rem;
-  color: #888;
-}
-
-/* Hero */
-.hero {
-  background: var(--ink);
-  color: var(--white);
-  padding: 56px 40px 48px;
-  position: relative;
-  overflow: hidden;
-}
-
-.hero::before {
-  content: 'A';
-  position: absolute;
-  right: -20px;
-  top: -40px;
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 18rem;
-  color: rgba(255,255,255,0.03);
-  pointer-events: none;
-  line-height: 1;
-}
-
-.hero-label {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.6rem;
-  letter-spacing: 3px;
-  color: var(--unicef);
-  text-transform: uppercase;
-  margin-bottom: 12px;
-}
-
-.hero-title {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  letter-spacing: 3px;
-  line-height: 1.1;
-  margin-bottom: 8px;
-}
-
-.hero-title span { color: var(--unicef); }
-
-.hero-sub {
-  font-size: 0.82rem;
-  color: #888;
-  margin-top: 10px;
-  max-width: 600px;
-  line-height: 1.7;
-}
-
-.hero-tagline {
-  margin-top: 20px;
-  padding: 14px 18px;
-  border-left: 3px solid var(--unicef);
-  background: rgba(28,171,226,0.08);
-  font-size: 0.88rem;
-  line-height: 1.7;
-  color: #ccc;
-  max-width: 640px;
-}
-
-.hero-tagline em { color: var(--white); font-style: normal; font-weight: 500; }
-
-/* Progress overview */
-.progress-bar-outer {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  padding: 16px 40px;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.prog-label {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.65rem;
-  color: var(--ink-dim);
-  letter-spacing: 1px;
-  flex-shrink: 0;
-}
-
-.prog-track {
-  flex: 1;
-  min-width: 160px;
-  height: 4px;
-  background: var(--border2);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.prog-fill {
-  height: 100%;
-  background: var(--unicef);
-  border-radius: 2px;
-  transition: width 0.4s ease;
-}
-
-.prog-pct {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.75rem;
-  color: var(--unicef-dark);
-  font-weight: 600;
-  flex-shrink: 0;
-}
-
-.phase-pills {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  padding: 12px 40px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-}
-
-.phase-pill {
-  padding: 5px 14px;
-  border-radius: 2px;
-  font-size: 0.72rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s;
-  border: 1px solid var(--border2);
-  background: var(--white);
-  color: var(--ink-dim);
-  font-family: 'IBM Plex Mono', monospace;
-  letter-spacing: 0.5px;
-}
-
-.phase-pill.active {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--white);
-}
-
-.phase-pill:hover:not(.active) {
-  border-color: var(--unicef);
-  color: var(--unicef-dark);
-}
-
-/* Main layout */
-.main {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 32px 24px 64px;
-}
-
-/* Section */
-.section {
-  margin-bottom: 40px;
-}
-
-.section-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 18px;
-  padding-bottom: 10px;
-  border-bottom: 2px solid var(--ink);
-}
-
-.section-num {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 1.5rem;
-  color: var(--unicef);
-  flex-shrink: 0;
-  line-height: 1;
-}
-
-.section-title {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.section-tag {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.6rem;
-  padding: 2px 8px;
-  border-radius: 2px;
-  background: var(--surface2);
-  color: var(--ink-dim);
-  letter-spacing: 1px;
-  margin-left: auto;
-}
-
-/* Grid */
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-@media (max-width: 720px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
-
-/* Card */
-.card {
-  background: var(--white);
-  border: 1px solid var(--border);
-  padding: 18px 20px;
-}
-
-.card-title {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.65rem;
-  letter-spacing: 1.5px;
-  color: var(--ink-dim);
-  text-transform: uppercase;
-  margin-bottom: 10px;
-}
-
-/* Checklist */
-.cl-list { display: grid; gap: 6px; }
-
-.cl-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 11px 14px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  cursor: pointer;
-  transition: all 0.15s;
-  border-left: 3px solid transparent;
-}
-
-.cl-item:hover { border-left-color: var(--unicef); background: var(--unicef-pale); }
-
-.cl-item.checked {
-  background: #F0F9F0;
-  border-color: #C0DFC0;
-  border-left-color: var(--green);
-  opacity: 0.75;
-}
-
-.cl-box {
-  width: 18px;
-  height: 18px;
-  border: 1.5px solid var(--border2);
-  background: var(--white);
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 1px;
-  font-size: 11px;
-  color: var(--green);
-  transition: all 0.15s;
-}
-
-.cl-item.checked .cl-box {
-  background: var(--green);
-  border-color: var(--green);
-  color: white;
-}
-
-.cl-text { flex: 1; font-size: 0.83rem; line-height: 1.55; }
-.cl-text strong { display: block; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
-.cl-text span { font-size: 0.75rem; color: var(--ink-dim); }
-.cl-item.checked .cl-text strong { text-decoration: line-through; color: var(--ink-faint); }
-
-.cl-badge {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.58rem;
-  padding: 2px 7px;
-  border-radius: 2px;
-  flex-shrink: 0;
-  margin-top: 2px;
-  letter-spacing: 0.5px;
-}
-
-.badge-must { background: #FEE8E8; color: var(--red); border: 1px solid #F0C0C0; }
-.badge-key { background: var(--unicef-pale); color: var(--unicef-dark); border: 1px solid #B0DFF5; }
-.badge-prep { background: var(--gold-pale); color: var(--gold); border: 1px solid #E8D890; }
-
-/* Strategy block */
-.strategy-item {
-  padding: 16px 18px;
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-left: 4px solid;
-  margin-bottom: 10px;
-}
-
-.strat-label {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.6rem;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  margin-bottom: 5px;
-}
-
-.strat-title {
-  font-size: 0.9rem;
-  font-weight: 700;
-  margin-bottom: 6px;
-  color: var(--ink);
-}
-
-.strat-body {
-  font-size: 0.81rem;
-  color: var(--ink-dim);
-  line-height: 1.7;
-}
-
-/* Scene cards */
-.scene-card {
-  background: var(--ink);
-  color: var(--white);
-  padding: 20px;
-  position: relative;
-  overflow: hidden;
-}
-
-.scene-card::before {
-  content: attr(data-chef);
-  position: absolute;
-  right: -8px;
-  bottom: -16px;
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 4.5rem;
-  opacity: 0.06;
-  line-height: 1;
-  pointer-events: none;
-  white-space: nowrap;
-}
-
-.sc-num {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.6rem;
-  color: var(--unicef);
-  letter-spacing: 2px;
-  margin-bottom: 6px;
-}
-
-.sc-chef {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 1.3rem;
-  letter-spacing: 2px;
-  color: var(--white);
-  margin-bottom: 4px;
-}
-
-.sc-copy {
-  font-size: 0.78rem;
-  color: #aaa;
-  line-height: 1.6;
-  margin-bottom: 12px;
-  font-style: italic;
-}
-
-.sc-copy em { color: #ddd; font-style: normal; }
-
-.sc-items { display: grid; gap: 5px; }
-
-.sc-item {
-  font-size: 0.78rem;
-  color: #ccc;
-  padding: 6px 10px;
-  background: rgba(255,255,255,0.05);
-  border-left: 2px solid var(--unicef);
-  line-height: 1.5;
-}
-
-.sc-item strong { color: var(--white); }
-
-/* Timeline */
-.timeline { position: relative; padding-left: 24px; }
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 6px;
-  top: 4px;
-  bottom: 4px;
-  width: 1px;
-  background: var(--border2);
-}
-
-.tl-item {
-  position: relative;
-  margin-bottom: 20px;
-}
-
-.tl-item::before {
-  content: '';
-  position: absolute;
-  left: -21px;
-  top: 5px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--surface2);
-  border: 1.5px solid var(--border2);
-}
-
-.tl-item.key::before { background: var(--unicef); border-color: var(--unicef); }
-.tl-item.warn::before { background: var(--red); border-color: var(--red); }
-.tl-item.good::before { background: var(--green); border-color: var(--green); }
-
-.tl-time {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.62rem;
-  color: var(--ink-faint);
-  margin-bottom: 2px;
-}
-
-.tl-title {
-  font-weight: 700;
-  font-size: 0.86rem;
-  color: var(--ink);
-  margin-bottom: 4px;
-}
-
-.tl-body {
-  font-size: 0.8rem;
-  color: var(--ink-dim);
-  line-height: 1.65;
-}
-
-.tl-body ul { padding-left: 14px; margin-top: 4px; display: grid; gap: 2px; }
-
-/* Callout */
-.callout {
-  padding: 14px 16px;
-  border-left: 4px solid;
-  font-size: 0.82rem;
-  line-height: 1.7;
-  margin-bottom: 12px;
-}
-
-.callout.blue { border-color: var(--unicef); background: var(--unicef-pale); color: var(--ink); }
-.callout.gold { border-color: var(--gold); background: var(--gold-pale); }
-.callout.red { border-color: var(--red); background: #FEF0F0; }
-.callout.dark { border-color: var(--ink); background: var(--surface); }
-
-.callout-label {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.58rem;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  margin-bottom: 5px;
-  opacity: 0.6;
-}
-
-.callout strong { color: var(--ink); }
-
-/* Table */
-.data-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
-.data-table th {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.6rem;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--ink-dim);
-  padding: 8px 12px;
-  text-align: left;
-  border-bottom: 2px solid var(--ink);
-  background: var(--surface);
-}
-.data-table td {
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--border);
-  color: var(--ink);
-  vertical-align: top;
-  line-height: 1.5;
-}
-.data-table tr:hover td { background: var(--surface); }
-.data-table tr:last-child td { border-bottom: none; }
-.td-key { font-weight: 600; color: var(--ink); }
-.td-mono { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; color: var(--unicef-dark); }
-
-/* Pill */
-.pill {
-  display: inline-block;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.58rem;
-  padding: 2px 7px;
-  border-radius: 2px;
-  letter-spacing: 0.5px;
-  vertical-align: middle;
-  margin-left: 4px;
-}
-.pill-blue { background: var(--unicef-pale); color: var(--unicef-dark); border: 1px solid #B0DFF5; }
-.pill-gold { background: var(--gold-pale); color: var(--gold); border: 1px solid #E8D080; }
-.pill-red { background: #FEE8E8; color: var(--red); border: 1px solid #F0C0C0; }
-
-/* Divider */
-.section-divider {
-  height: 1px;
-  background: var(--border);
-  margin: 32px 0;
-}
-
-/* Phase hidden/shown */
-.phase-section { display: none; }
-.phase-section.show { display: block; }
-
-/* Sticky note style */
-.sticky {
-  background: #FFFDE0;
-  border: 1px solid #E8D890;
-  padding: 14px 16px;
-  font-size: 0.82rem;
-  line-height: 1.7;
-  color: var(--ink);
-  position: relative;
-}
-.sticky::before {
-  content: '📌';
-  position: absolute;
-  top: -10px;
-  left: 12px;
-  font-size: 1.1rem;
-}
-
-/* Concept summary */
-.concept-row {
-  display: grid;
-  grid-template-columns: 80px 1fr;
-  gap: 16px;
-  align-items: center;
-  padding: 14px 16px;
-  background: var(--white);
-  border: 1px solid var(--border);
-  margin-bottom: 8px;
-}
-
-.concept-letter {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 2.5rem;
-  color: var(--ink);
-  text-align: center;
-  line-height: 1;
-  border-right: 1px solid var(--border);
-}
-
-.concept-copy {
-  font-size: 0.82rem;
-  color: var(--ink-dim);
-  line-height: 1.65;
-}
-
-.concept-copy strong { color: var(--ink); font-weight: 700; display: block; margin-bottom: 3px; font-size: 0.88rem; }
-
-/* Shoot day card */
-.shoot-card {
-  background: var(--ink);
-  color: var(--white);
-  padding: 22px 20px;
-  position: relative;
-  overflow: hidden;
-}
-.shoot-card.night { background: #080818; border-left: 4px solid #6060D0; }
-.shoot-card.day { background: #081808; border-left: 4px solid #50A050; }
-.shoot-card-label {
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.58rem;
-  letter-spacing: 2px;
-  color: var(--unicef);
-  margin-bottom: 6px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.night-badge { background: #2020A0; color: #A0A0FF; border: 1px solid #4040C0; padding: 2px 8px; font-size: 0.55rem; letter-spacing: 1px; font-family:'IBM Plex Mono',monospace; }
-.day-badge { background: #1A4A1A; color: #80D080; border: 1px solid #2A6A2A; padding: 2px 8px; font-size: 0.55rem; letter-spacing: 1px; font-family:'IBM Plex Mono',monospace; }
-.shoot-chef { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 2px; margin-bottom: 3px; }
-.shoot-location { font-size: 0.75rem; color: #999; margin-bottom: 14px; }
-.shoot-timeline { display: grid; gap: 6px; margin-top: 10px; }
-.shoot-slot { display: grid; grid-template-columns: 72px 1fr; gap: 10px; align-items: center; font-size: 0.78rem; }
-.shoot-time { font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem; color: #777; }
-.shoot-event { padding: 5px 10px; border-left: 2px solid; color: #ccc; line-height: 1.4; }
-.slot-setup { border-color: #666; background: rgba(255,255,255,0.04); }
-.slot-shoot { border-color: var(--unicef); background: rgba(28,171,226,0.1); color: #ddd; font-weight:500; }
-.slot-wrap { border-color: #50A050; background: rgba(80,160,80,0.08); }
-/* Deliverables */
-.deliverable-card {
-  background: var(--white);
-  border: 1px solid var(--border);
-  padding: 14px 16px;
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-}
-.deliv-num { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--unicef); line-height: 1; flex-shrink: 0; width: 28px; text-align: center; }
-.deliv-content { flex: 1; }
-.deliv-title { font-weight: 700; font-size: 0.88rem; margin-bottom: 3px; }
-.deliv-spec { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--unicef-dark); margin-bottom: 4px; }
-.deliv-note { font-size: 0.76rem; color: var(--ink-dim); line-height: 1.55; }
-/* Calendar rows */
-.cal-row {
-  display: grid;
-  grid-template-columns: 90px 1fr;
-  gap: 12px;
-  align-items: flex-start;
-  padding: 11px 14px;
-  border-bottom: 1px solid var(--border);
-}
-.cal-row:last-child { border-bottom: none; }
-.cal-date { font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem; color: var(--ink-dim); line-height: 1.5; }
-.cal-date strong { display: block; color: var(--ink); font-size: 0.82rem; font-weight: 700; }
-.cal-event { font-size: 0.8rem; color: var(--ink); line-height: 1.65; }
-.cal-event small { color: var(--ink-dim); font-size: 0.73rem; display: block; margin-top: 2px; }
-.cal-row.c-shoot { background: #EEF5FF; border-left: 3px solid var(--unicef); }
-.cal-row.c-key { background: var(--gold-pale); border-left: 3px solid var(--gold); }
-.cal-row.c-deadline { background: #FFF0F0; border-left: 3px solid var(--red); }
-.cal-row.c-normal { border-left: 3px solid var(--border2); }
-
-@media (max-width: 600px) {
-  .hero { padding: 36px 20px 32px; }
-  .topbar { padding: 10px 20px; }
-  .progress-bar-outer, .phase-pills { padding: 12px 20px; }
-  .main { padding: 24px 16px 48px; }
-  .concept-row { grid-template-columns: 56px 1fr; }
-  .concept-letter { font-size: 1.8rem; }
-  .shoot-slot { grid-template-columns: 60px 1fr; }
-  .cal-row { grid-template-columns: 70px 1fr; }
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UNICEF CREW 캠페인 대시보드 | 21그램 × BeHave</title>
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+      background: #f0f4f8;
+      color: #1a2233;
+      min-height: 100vh;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      background: linear-gradient(135deg, #003f7a 0%, #009EDB 100%);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,63,122,0.25);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 32px 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 18px;
+    }
+    .unicef-badge {
+      display: flex;
+      align-items: center;
+      background: #000;
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+    .unicef-badge img {
+      height: 38px;
+      width: auto;
+      display: block;
+    }
+    .unicef-badge .unicef-badge-fallback {
+      color: #009EDB;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+    .header-title {
+      color: #fff;
+    }
+    .header-title h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+    }
+    .header-title p {
+      font-size: 12px;
+      opacity: 0.78;
+      margin-top: 3px;
+      letter-spacing: 0.3px;
+    }
+    .header-meta {
+      text-align: right;
+      color: rgba(255,255,255,0.7);
+      font-size: 12px;
+      padding-bottom: 18px;
+    }
+    .header-meta strong { color: #fff; font-size: 14px; display: block; margin-bottom: 2px; }
+
+    /* ===== TABS ===== */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      padding: 0 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .tab-btn {
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: rgba(255,255,255,0.75);
+      padding: 10px 22px;
+      border-radius: 8px 8px 0 0;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+    }
+    .tab-btn:hover { background: rgba(255,255,255,0.25); color: #fff; }
+    .tab-btn.active {
+      background: #f0f4f8;
+      color: #003f7a;
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 32px 60px;
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* ===== SECTION TITLE ===== */
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #003f7a;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title .dot {
+      width: 8px; height: 8px;
+      background: #009EDB;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ===== CARDS ===== */
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(0,63,122,0.07);
+      margin-bottom: 20px;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #003f7a;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-title .icon {
+      width: 28px; height: 28px;
+      background: #e8f4fd;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+    }
+
+    /* ===== GRID ===== */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    @media (max-width: 900px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .main { padding: 20px 16px 60px; }
+      .header-inner { padding: 16px 16px 0; flex-wrap: wrap; }
+      .tabs { padding: 0 16px; overflow-x: auto; }
+    }
+
+    /* ===== TIMELINE / SCHEDULE ===== */
+    .timeline {
+      position: relative;
+      padding-left: 24px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, #009EDB, #e0eaf4);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 20px;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -20px;
+      top: 6px;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #009EDB;
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px #009EDB;
+    }
+    .timeline-item.today::before { background: #e53935; box-shadow: 0 0 0 2px #e53935; }
+    .timeline-item.shoot::before { background: #f57c00; box-shadow: 0 0 0 2px #f57c00; }
+    .timeline-date {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 3px;
+    }
+    .timeline-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a2233;
+      margin-bottom: 2px;
+    }
+    .timeline-desc {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    /* ===== MILESTONE BADGE ===== */
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-right: 6px;
+      margin-bottom: 3px;
+    }
+    .badge-blue { background: #e8f4fd; color: #009EDB; }
+    .badge-orange { background: #fff3e0; color: #f57c00; }
+    .badge-red { background: #fce8e8; color: #e53935; }
+    .badge-green { background: #e8f5e9; color: #388e3c; }
+    .badge-purple { background: #f3e5f5; color: #7b1fa2; }
+    .badge-today { background: #e53935; color: #fff; }
+
+    /* ===== SHOOTING SCHEDULE ===== */
+    .shoot-card {
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,63,122,0.07);
+      margin-bottom: 20px;
+    }
+    .shoot-header {
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .shoot-header-left { display: flex; align-items: center; gap: 14px; }
+    .shoot-avatar {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      font-weight: 900;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.5);
+      flex-shrink: 0;
+    }
+    .shoot-info { color: #fff; }
+    .shoot-info h3 { font-size: 17px; font-weight: 800; }
+    .shoot-info p { font-size: 12px; opacity: 0.85; margin-top: 2px; }
+    .shoot-time-badge {
+      background: rgba(255,255,255,0.2);
+      border: 1.5px solid rgba(255,255,255,0.5);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .shoot-body { background: #fff; padding: 20px 22px; }
+    .shoot-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 700px) { .shoot-detail-grid { grid-template-columns: 1fr 1fr; } }
+    .shoot-detail-item { }
+    .shoot-detail-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 3px;
+    }
+    .shoot-detail-value {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1a2233;
+    }
+    .shoot-notes {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .shoot-notes p { font-size: 12.5px; color: #475569; line-height: 1.6; }
+    .shoot-notes p::before { content: '⚠️ '; }
+    .shoot-notes p + p { margin-top: 6px; }
+
+    /* ===== TIMETABLE BARS ===== */
+    .timetable-wrap {
+      background: #fff;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(0,63,122,0.07);
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+    .timetable-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 12px;
+    }
+    .timetable-label {
+      width: 120px;
+      min-width: 120px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      text-align: right;
+    }
+    .timetable-bar-wrap { flex: 1; position: relative; height: 34px; background: #f1f5f9; border-radius: 6px; min-width: 400px; }
+    .timetable-bar {
+      position: absolute;
+      height: 100%;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .timetable-time-marks {
+      display: flex;
+      margin-left: 132px;
+      margin-bottom: 4px;
+      min-width: 400px;
+    }
+    .timetable-time-mark {
+      flex: 1;
+      font-size: 10px;
+      color: #94a3b8;
+      text-align: left;
+      padding-left: 2px;
+    }
+
+    /* ===== CHECKLIST ===== */
+    .checklist { }
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      transition: background 0.15s;
+      margin-bottom: 6px;
+    }
+    .checklist-item:hover { background: #f8fafc; }
+    .checklist-item input[type="checkbox"] {
+      width: 20px; height: 20px;
+      border-radius: 5px;
+      accent-color: #009EDB;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .checklist-content { flex: 1; min-width: 0; }
+    .checklist-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1a2233;
+      margin-bottom: 3px;
+    }
+    .checklist-item.checked .checklist-title {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+    .checklist-sub {
+      font-size: 12px;
+      color: #64748b;
+    }
+    .checklist-num {
+      background: #009EDB;
+      color: #fff;
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .progress-bar-wrap {
+      background: #e2e8f0;
+      border-radius: 20px;
+      height: 8px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #009EDB, #003f7a);
+      border-radius: 20px;
+      transition: width 0.4s;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .section-divider {
+      font-size: 12px;
+      font-weight: 700;
+      color: #009EDB;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 10px 16px 6px;
+      border-bottom: 1.5px solid #e8f4fd;
+      margin-bottom: 4px;
+    }
+
+    /* ===== LOCATION CARDS ===== */
+    .location-card {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,63,122,0.07);
+      margin-bottom: 20px;
+    }
+    .location-header {
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .location-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .location-sub {
+      font-size: 12px;
+      opacity: 0.85;
+      color: #fff;
+      margin-top: 2px;
+    }
+    .location-status {
+      background: rgba(255,255,255,0.2);
+      border: 1.5px solid rgba(255,255,255,0.5);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .location-status.cancel {
+      background: rgba(0,0,0,0.15);
+      border-color: rgba(255,255,255,0.3);
+    }
+    .location-body { padding: 16px 20px; }
+    .loc-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 20px;
+      margin-bottom: 14px;
+    }
+    .loc-detail-item { }
+    .loc-detail-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 3px;
+    }
+    .loc-detail-value {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #1a2233;
+      line-height: 1.4;
+    }
+    .loc-notes-list {
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .loc-notes-list li {
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.6;
+      list-style: none;
+      padding-left: 14px;
+      position: relative;
+    }
+    .loc-notes-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: #009EDB;
+    }
+    .loc-notes-list li + li { margin-top: 4px; }
+
+    /* ===== PROPS TABLE ===== */
+    .props-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .props-table th {
+      background: #003f7a;
+      color: #fff;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .props-table th:first-child { border-radius: 10px 0 0 0; }
+    .props-table th:last-child { border-radius: 0 10px 0 0; }
+    .props-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #1a2233;
+      vertical-align: top;
+    }
+    .props-table tr:last-child td { border-bottom: none; }
+    .props-table tr:nth-child(even) td { background: #f8fafc; }
+
+    /* ===== COPY SECTION ===== */
+    .copy-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(0,63,122,0.07);
+      margin-bottom: 20px;
+    }
+    .copy-chef {
+      padding: 14px 16px;
+      border-left: 4px solid #009EDB;
+      background: #f8fafc;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 12px;
+    }
+    .copy-chef-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: #003f7a;
+      margin-bottom: 6px;
+    }
+    .copy-chef-text {
+      font-size: 14px;
+      color: #1a2233;
+      font-style: italic;
+      line-height: 1.6;
+    }
+    .copy-na {
+      background: #003f7a;
+      color: #fff;
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      line-height: 1.7;
+      text-align: center;
+      margin-top: 14px;
+    }
+    .tab-indicator {
+      position: absolute;
+      bottom: 0;
+      left: 0; right: 0;
+      height: 3px;
+      background: transparent;
+      border-radius: 3px 3px 0 0;
+    }
+    .tab-btn { position: relative; }
+    .tab-btn.active .tab-indicator { background: #009EDB; }
+
+    /* ===== STATS ROW ===== */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 800px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+    .stat-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(0,63,122,0.06);
+      text-align: center;
+    }
+    .stat-number {
+      font-size: 32px;
+      font-weight: 900;
+      color: #009EDB;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    /* ===== TODAY MARKER ===== */
+    .today-marker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e53935;
+      color: #fff;
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .today-marker::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #fff;
+    }
+  </style>
 </head>
 <body>
 
-<!-- Top bar -->
-<div class="topbar">
-  <div class="topbar-left">
-    <div class="tb-agency">BeHave</div>
-    <div class="tb-divider"></div>
-    <div class="tb-project">UNICEF CREW · FILM A안</div>
+<!-- ======= HEADER ======= -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="unicef-badge">
+        <img 
+          src="data:image/png;base64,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"
+          alt="UNICEF"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+        />
+        <span class="unicef-badge-fallback" style="display:none;">UNICEF</span>
+      </div>
+      <div class="header-title">
+        <h1>UNICEF CREW 캠페인 대시보드</h1>
+        <p>21그램 크리에이티브팀 × BeHave | Client: UNICEF Korea</p>
+      </div>
+    </div>
+    <div class="header-meta">
+      <strong>2026. 02 — 04</strong>
+      캠페인 제작 현황
+    </div>
   </div>
-  <div class="tb-date">2026.02.26 · 3차 제안</div>
-</div>
-
-<!-- Hero -->
-<div class="hero">
-  <div class="hero-label">Director's Workflow · A안 전용</div>
-  <div class="hero-title">세상 아이들을 위해<br><span>일하는 사람들</span></div>
-  <div class="hero-sub">연출감독 체크리스트 & 전략 가이드 — 샘킴 · 김희은 · 유용욱 3편 구성</div>
-  <div class="hero-tagline">
-    <em>"당신의 프로정신이 세상 아이들을 향할 때<br>비로소 유니세프 크루라는 이름을 얻습니다"</em><br>
-    <span style="font-size:0.75rem; margin-top:6px; display:block;">— 이 한 문장이 이 캠페인의 연출 전략 전체를 담고 있다.</span>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('schedule')">
+      📅 전체 제작 일정<span class="tab-indicator"></span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('shooting')">
+      🎬 촬영 일정<span class="tab-indicator"></span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('checklist')">
+      ✅ 제작물 체크리스트<span class="tab-indicator"></span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('location')">
+      📍 로케이션 & 소품<span class="tab-indicator"></span>
+    </button>
   </div>
 </div>
 
-<!-- Progress -->
-<div class="progress-bar-outer">
-  <div class="prog-label">전체 프로덕션 진도</div>
-  <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
-  <div class="prog-pct" id="prog-pct">0%</div>
-</div>
-
-<!-- Phase pills -->
-<div class="phase-pills">
-  <div class="phase-pill active" onclick="showPhase('all', this)">전체 보기</div>
-  <div class="phase-pill" onclick="showPhase('concept', this)">① 콘셉트 전략</div>
-  <div class="phase-pill" onclick="showPhase('pre', this)">② 프리프로덕션</div>
-  <div class="phase-pill" onclick="showPhase('scene', this)">③ 씬별 연출</div>
-  <div class="phase-pill" onclick="showPhase('schedule', this)">④ 촬영 일정</div>
-  <div class="phase-pill" onclick="showPhase('deliver', this)">⑤ 제작물 리스트</div>
-  <div class="phase-pill" onclick="showPhase('shoot', this)">⑥ 촬영 당일</div>
-  <div class="phase-pill" onclick="showPhase('post', this)">⑦ 후반작업</div>
-</div>
-
+<!-- ======= MAIN ======= -->
 <div class="main">
 
-<!-- ══ PHASE: CONCEPT ══ -->
-<div class="phase-section show" id="phase-concept">
+  <!-- ============================================================ -->
+  <!-- TAB 1: 전체 제작 일정 -->
+  <!-- ============================================================ -->
+  <div id="tab-schedule" class="tab-content active">
+    <div class="section-title"><span class="dot"></span>전체 제작 일정 타임라인</div>
 
-  <div class="section">
-    <div class="section-header">
-      <div class="section-num">01</div>
-      <div class="section-title">A안 콘셉트 핵심 전략</div>
-      <div class="section-tag">CONCEPT</div>
-    </div>
-
-    <div class="callout blue">
-      <div class="callout-label">A안의 본질</div>
-      이 광고의 핵심은 <strong>"프로의 자부심"이 유니세프 크루의 자격 조건</strong>이라는 것이다. 동정이나 캠페인적 설득이 아니라, 이미 최고의 일을 하는 사람들이 그 일의 철학을 세상 아이들과 연결하는 순간의 서사. <strong>Cool함</strong>은 거기서 온다.
-    </div>
-
-    <div class="grid-2" style="margin-bottom:14px;">
-      <div>
-        <div class="strategy-item" style="border-left-color: var(--unicef);">
-          <div class="strat-label" style="color:var(--unicef-dark);">Visual Direction</div>
-          <div class="strat-title">흑백 + 컬러의 감정적 분기</div>
-          <div class="strat-body">현장 요리 씬은 흑백 — 프로의 세계, 집중, 본질. 유니세프 크루 맥락(뱃지, 브랜딩)은 컬러 UNICEF 블루로 등장. 흑백→컬러 전환이 "연결"의 순간을 시각화한다.</div>
-        </div>
-        <div class="strategy-item" style="border-left-color: var(--gold);">
-          <div class="strat-label" style="color:var(--gold);">Narrative Structure</div>
-          <div class="strat-title">3인 릴레이 구조</div>
-          <div class="strat-body">샘킴(재료·철학) → 김희은(디테일·내일) → 유용욱(열기·진심). 각자의 다른 언어로 같은 메시지를 말한다. 단조로움 없이 공감을 쌓는 구조.</div>
-        </div>
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-number">51</div>
+        <div class="stat-label">총 제작 기간 (일)</div>
       </div>
-      <div>
-        <div class="strategy-item" style="border-left-color: var(--ink);">
-          <div class="strat-label">Casting Rationale</div>
-          <div class="strat-title">왜 셰프인가</div>
-          <div class="strat-body">식재료의 안전 → 아이들의 건강 / 요리의 디테일 → 아이들의 꿈 / 불 앞의 진심 → 세상의 온기. 요리라는 직업이 유니세프의 핵심 가치(영양·미래·따뜻함)와 직결된다.</div>
-        </div>
-        <div class="strategy-item" style="border-left-color: var(--red);">
-          <div class="strat-label" style="color:var(--red);">연출 주의점</div>
-          <div class="strat-title">광고처럼 보이면 안 된다</div>
-          <div class="strat-body">다큐멘터리 그레인, 자연광 활용, 핸드헬드 요소. 셰프들이 "연기"하는 것이 아니라 실제 자신의 일을 하는 것처럼 보여야 설득력이 생긴다.</div>
-        </div>
+      <div class="stat-card">
+        <div class="stat-number">3</div>
+        <div class="stat-label">촬영 일정 (셰프)</div>
       </div>
-    </div>
-
-    <div class="callout dark">
-      <div class="callout-label">레퍼런스 키워드</div>
-      제안서 <strong>REF. "Got it?"</strong> — 블랙 배경, 미니멀 타이포, 강한 인상. 이 레퍼런스가 함의하는 것: 말이 아닌 태도로 설득하는 광고. 빠른 편집, 강한 흑백 대비, 텍스트가 이미지를 리드.
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-header">
-      <div class="section-num">02</div>
-      <div class="section-title">3인 셰프 — 씬별 카피 & 연출 키워드</div>
-      <div class="section-tag">TALENT</div>
-    </div>
-
-    <div class="grid-3">
-      <div class="scene-card" data-chef="SAM">
-        <div class="sc-num">CHEF 01 — 샘킴</div>
-        <div class="sc-chef">SAM KIM</div>
-        <div class="sc-copy">"정직한 재료를 향한 내 철학이<br><em>아이들을 지켜주는 힘이 되는 일</em>"</div>
-        <div class="sc-items">
-          <div class="sc-item"><strong>키워드:</strong> 철학, 정직, 재료</div>
-          <div class="sc-item"><strong>촬영 포인트:</strong> 식재료 클로즈업, 손 움직임, 신중한 칼질</div>
-          <div class="sc-item"><strong>감정:</strong> 절제된 자부심, 무게감</div>
-          <div class="sc-item"><strong>톤:</strong> 흑백 高대비. 정적인 컷 중심</div>
-        </div>
+      <div class="stat-card">
+        <div class="stat-number">7</div>
+        <div class="stat-label">제작물 종류</div>
       </div>
-      <div class="scene-card" data-chef="HEEUN">
-        <div class="sc-num">CHEF 02 — 김희은</div>
-        <div class="sc-chef">KIM HEE EUN</div>
-        <div class="sc-copy">"내 업에 대한 디테일이<br><em>누군가에게 내일을 꿈꾸게 해주는 일</em>"</div>
-        <div class="sc-items">
-          <div class="sc-item"><strong>키워드:</strong> 디테일, 꿈, 미래</div>
-          <div class="sc-item"><strong>촬영 포인트:</strong> 팬 불꽃, 집중된 눈빛, 섬세한 플레이팅</div>
-          <div class="sc-item"><strong>감정:</strong> 집중과 온기의 공존</div>
-          <div class="sc-item"><strong>톤:</strong> 흑백. 역동적 동작 컷 포함</div>
-        </div>
+      <div class="stat-card">
+        <div class="stat-number" style="color:#e53935">D-50</div>
+        <div class="stat-label">캠페인 런칭까지</div>
       </div>
-      <div class="scene-card" data-chef="YONGWOOK">
-        <div class="sc-num">CHEF 03 — 유용욱</div>
-        <div class="sc-chef">YU YONG WOOK</div>
-        <div class="sc-copy">"뜨거운 열기를 견디는 내 진심이<br><em>세상 아이들의 온기가 되어주는 일</em>"</div>
-        <div class="sc-items">
-          <div class="sc-item"><strong>키워드:</strong> 열기, 진심, 온기</div>
-          <div class="sc-item"><strong>촬영 포인트:</strong> 그릴 불꽃, 연기, 강렬한 시선</div>
-          <div class="sc-item"><strong>감정:</strong> 강렬한 에너지 + 내면의 따뜻함</div>
-          <div class="sc-item"><strong>톤:</strong> 흑백. 불·연기 등 강한 텍스처</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="callout gold" style="margin-top:14px;">
-      <div class="callout-label">공통 NA 처리 — 연출 결정 필요</div>
-      <strong>"당신의 프로정신이 세상 아이들을 향할 때 비로소 유니세프 크루라는 이름을 얻습니다"</strong>는 3편 공통 NA다. 3편을 하나의 마스터 필름으로 이을 경우 엔딩에 1회. 각편 독립 편성 시 각편 말미에 배치. <strong>편성 전략에 따라 편집 구조가 달라짐 — 클라이언트 컨펌 필요.</strong>
-    </div>
-  </div>
-
-</div><!-- /phase-concept -->
-
-<div class="section-divider"></div>
-
-<!-- ══ PHASE: PRE ══ -->
-<div class="phase-section show" id="phase-pre">
-
-  <div class="section">
-    <div class="section-header">
-      <div class="section-num">03</div>
-      <div class="section-title">프리프로덕션 체크리스트</div>
-      <div class="section-tag">PRE-PRODUCTION</div>
     </div>
 
     <div class="grid-2">
-      <div>
-        <div class="card" style="margin-bottom:14px;">
-          <div class="card-title">클라이언트 컨펌 필수 항목</div>
-          <div class="cl-list">
-            <div class="cl-item" onclick="toggleCL(this)">
-              <div class="cl-box">✓</div>
-              <div class="cl-text"><strong>3편 독립 편성 vs 통합 마스터 편 결정</strong><span>편집 구조, 러닝타임, NA 배치가 전부 바뀜</span></div>
-              <div class="cl-badge badge-must">MUST</div>
-            </div>
-            <div class="cl-item" onclick="toggleCL(this)">
-              <div class="cl-box">✓</div>
-              <div class="cl-text"><strong>납품 포맷 최종 확인</strong><span>TV CM 15초/30초? 디지털 풀버전? 세로형 소셜 컷 필요 여부</span></div>
-              <div class="cl-badge badge-must">MUST</div>
-            </div>
-            <div class="cl-item" onclick="toggleCL(this)">
-              <div class="cl-box">✓</div>
-              <div class="cl-text"><strong>흑백 처리 범위 최종 승인</strong><span>전체 흑백? 또는 UNICEF 크루 뱃지/로고만 컬러?</span></div>
-              <div class="cl-badge badge-must">MUST</div>
-            </div>
-            <div class="cl-item" onclick="toggleCL(this)">
-              <div class="cl-box">✓</div>
-              <div class="cl-text"><strong>셰프 인터뷰 vs 연기 방식 결정</strong><span>카메라 직시 vs 제3자 시점 vs 혼합</span></div>
-              <div class="cl-badge badge-key">KEY</div>
-            </div>
-            <div class="cl-item" onclick="toggleCL(this)">
-              <div class="cl-box">✓</div>
-              <div class="cl-text"><strong>유니세프 CI 사용 가이드 수령</strong><span>크루 뱃지 크기, 컬러, 로고 위치 규정 확인</span></div>
-              <div class="cl-badge badge-must">MUST</div>
-            </div>
+      <div class="card">
+        <div class="card-title"><span class="icon">📋</span>사전 준비 단계</div>
+        <div class="timeline">
+
+          <div class="timeline-item">
+            <div class="timeline-date">2026. 02. 26 (목)</div>
+            <div class="timeline-label">영상 3차 제안</div>
+            <div class="timeline-desc">BeHave → UNICEF 3차 영상 방향 제안</div>
           </div>
+
+          <div class="timeline-item today">
+            <div class="timeline-date">2026. 03. 05 (목) <span class="today-marker">오늘</span></div>
+            <div class="timeline-label">랜딩페이지 1차 제안</div>
+            <div class="timeline-desc">랜딩페이지 초안 클라이언트 제안</div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">2026. 03. 08 — 14</div>
+            <div class="timeline-label">영상/스틸 PPM</div>
+            <div class="timeline-desc">Pre-Production Meeting + 랜딩페이지 2차 제안</div>
+          </div>
+
         </div>
       </div>
 
-      <div>
-        <div class="card" style="margin-bottom:14px;">
-          <div class="card-title">촬영 장소 & 환경 세팅</div>
-          <div class="cl-list">
-            <div class="cl-item" onclick="toggleCL(this)">
-              <div class="cl-box">✓</div>
-              <div class="cl-text"><strong>각 셰프 레스토랑 로케헌팅</strong><span>실제 근무지 vs 별도 스튜디오 키친 결정</span></div>
-              <div class="cl-badge badge-key">KEY</div>
-            </div>
-            <div class="cl-item" onclick="toggleCL(this)">
-              <div class="cl-box">✓</div>
-              <div class="cl-text"><strong>주방 조명 환경 사전 측정</strong><span>기존 조명 색온도, 불꽃·연기 활용 가능 여부</span></div>
-              <div class="cl-badge badge-prep">PREP</div>
-            </div>
-            <div class="cl-item" onclick="toggleCL(this)">
-              <div class="cl-box">✓</div>
-              <div class="cl-text"><strong>유용욱 씬 — 그릴/불꽃 안전 협의</strong><span>소방 안전 규정, 스튜디오 환기 시스템 확인</span></div>
-              <div class="cl-badge badge-must">MUST</div>
-            </div>
-            <div class="cl-item" onclick="toggleCL(this)">
-              <div class="cl-box">✓</div>
-              <div class="cl-text"><strong>촬영 순서 확정 (셰프별 가능 날짜)</strong><span>3인 스케줄 조율 — 각각 별도 촬영일 필요</span></div>
-              <div class="cl-badge badge-prep">PREP</div>
-            </div>
+      <div class="card">
+        <div class="card-title"><span class="icon">🎥</span>촬영 및 편집 단계</div>
+        <div class="timeline">
+
+          <div class="timeline-item shoot">
+            <div class="timeline-date">2026. 03. 17 (화)</div>
+            <div class="timeline-label">🍖 유용욱 셰프 촬영</div>
+            <div class="timeline-desc">I-MOK 스모크다이닝 (신사동) · 21:30 ~ 03:30</div>
+          </div>
+
+          <div class="timeline-item shoot">
+            <div class="timeline-date">2026. 03. 18 (수)</div>
+            <div class="timeline-label">🍳 김희은 셰프 촬영</div>
+            <div class="timeline-desc">SOUL (해방촌, 용산) · 12:00 ~ 18:00</div>
+          </div>
+
+          <div class="timeline-item shoot">
+            <div class="timeline-date">2026. 03. 19 (목)</div>
+            <div class="timeline-label">👨‍🍳 샘킴 셰프 촬영</div>
+            <div class="timeline-desc">오스테리아 샘킴 (합정) · 22:30 ~ 04:30</div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">2026. 03. 22 — 28</div>
+            <div class="timeline-label">편집본 for 랜딩페이지</div>
+            <div class="timeline-desc">랜딩페이지용 1차 편집본 완성</div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">2026. 04. 01 (수)</div>
+            <div class="timeline-label">📸 인증물품 스틸 촬영</div>
+            <div class="timeline-desc">스튜디오 스틸 촬영 (셰프별 단독/현판 포즈)</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title"><span class="icon">🖥️</span>랜딩페이지 & 시사 단계</div>
+        <div class="timeline">
+
+          <div class="timeline-item">
+            <div class="timeline-date">2026. 03. 29 — 04. 04</div>
+            <div class="timeline-label">랜딩페이지 1차 시연</div>
+            <div class="timeline-desc">클라이언트 랜딩페이지 1차 검토</div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">2026. 04. 05 — 11</div>
+            <div class="timeline-label">랜딩페이지 2차 시연 + 영상 1차 시사</div>
+            <div class="timeline-desc">랜딩페이지 최종본 + 영상 1차 시사 진행</div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-date">2026. 04. 12 — 18</div>
+            <div class="timeline-label">영상 2차 시사 → 소재 전달</div>
+            <div class="timeline-desc">최종 영상 소재 UNICEF 전달 완료</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="icon">🚀</span>캠페인 런칭</div>
+        <div class="timeline">
+
+          <div class="timeline-item">
+            <div class="timeline-date">2026. 04. 19 — 25</div>
+            <div class="timeline-label" style="color:#e53935; font-size:16px;">🎉 캠페인 START</div>
+            <div class="timeline-desc">UNICEF CREW 크루캠페인 정식 런칭</div>
+          </div>
+
+        </div>
+
+        <div style="margin-top:24px; background:#003f7a; border-radius:10px; padding:16px; color:#fff; text-align:center;">
+          <div style="font-size:11px; opacity:0.7; margin-bottom:6px;">캠페인 헤드라인</div>
+          <div style="font-size:16px; font-weight:800; line-height:1.6;">전 세계 어린이를 위해 일하는 사람들<br><span style="color:#5dd8f9; font-size:20px;">UNICEF CREW</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TAB 2: 촬영 일정 -->
+  <!-- ============================================================ -->
+  <div id="tab-shooting" class="tab-content">
+    <div class="section-title"><span class="dot"></span>촬영 일정 & 타임테이블 (3월 17-19일)</div>
+
+    <!-- 유용욱 -->
+    <div class="shoot-card">
+      <div class="shoot-header" style="background: linear-gradient(135deg, #1a237e, #283593);">
+        <div class="shoot-header-left">
+          <div class="shoot-avatar">유</div>
+          <div class="shoot-info">
+            <h3>유용욱 셰프</h3>
+            <p>I-MOK 스모크다이닝 · 신사동</p>
+          </div>
+        </div>
+        <div class="shoot-time-badge">3/17 (화) 21:30 → 익일 03:30</div>
+      </div>
+      <div class="shoot-body">
+        <div class="shoot-detail-grid">
+          <div class="shoot-detail-item">
+            <div class="shoot-detail-label">촬영 장소</div>
+            <div class="shoot-detail-value">신사동 이목스모크다이닝 (2층)</div>
+          </div>
+          <div class="shoot-detail-item">
+            <div class="shoot-detail-label">주차</div>
+            <div class="shoot-detail-value">1주차 가능 / 주변 사설 주차</div>
+          </div>
+          <div class="shoot-detail-item">
+            <div class="shoot-detail-label">의상 가이드</div>
+            <div class="shoot-detail-value">블랙 셰프복 / 흰색 셰프복(촬영용 가능)<br>유니세프 취지 버튼 적용</div>
+          </div>
+          <div class="shoot-detail-item">
+            <div class="shoot-detail-label">조명</div>
+            <div class="shoot-detail-value">간접등 활용, 입체적 깊이감<br>오른쪽 주방 입구/형광 백 활용</div>
+          </div>
+          <div class="shoot-detail-item">
+            <div class="shoot-detail-label">번외 컷</div>
+            <div class="shoot-detail-value">장작 피우는 그림<br>16:30 ~ 17:00 (별도)</div>
+          </div>
+          <div class="shoot-detail-item">
+            <div class="shoot-detail-label">주방 촬영</div>
+            <div class="shoot-detail-value">재료 손질 오전 중<br>(시간/동선 현장 협의)</div>
+          </div>
+        </div>
+        <div class="shoot-notes">
+          <p>사운드: 환풍/설비 21시 이후 작동 불가 — 운영 및 소음 이슈 현장 확인 필요</p>
+          <p>인터뷰 세팅: 방석/별도 레벨 의자 준비 권장 (인터뷰이 레벨 조절)</p>
+          <p>TIP: 조리/훈연 컷 필요 시 주방 사용 제한될 경우 테이블 위 소형 화로로 연출(훈연)</p>
+        </div>
+        <div style="background:#fff3e0; border-radius:10px; padding:12px 16px; margin-top:10px; display:flex; align-items:center; gap:12px;">
+          <span style="font-size:20px;">🎙️</span>
+          <div>
+            <div style="font-size:12px; font-weight:800; color:#f57c00;">내레이션 녹음 (촬영 마지막 30분)</div>
+            <div style="font-size:11.5px; color:#475569; margin-top:2px;">03:00 ~ 03:30 · 현장 녹음 / 조용한 공간 확보 필요</div>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-title">PPM — 촬영감독·조명감독과 합의 필수 항목</div>
-      <table class="data-table">
+    <!-- 김희은 -->
+    <div class="shoot-card">
+      <div class="shoot-header" style="background: linear-gradient(135deg, #004d40, #00695c);">
+        <div class="shoot-header-left">
+          <div class="shoot-avatar">김</div>
+          <div class="shoot-info">
+            <h3>김희은 셰프</h3>
+            <p>SOUL · 해방촌 (용산)</p>
+          </div>
+        </div>
+        <div class="shoot-time-badge">3/18 (수) 12:00 → 18:00</div>
+      </div>
+      <div class="shoot-body">
+        <div class="shoot-detail-grid">
+          <div class="shoot-detail-item">
+            <div class="shoot-detail-label">촬영 장소</div>
+            <div class="shoot-detail-value">해방촌 SOUL (지하 2층)</div>
+          </div>
+          <div class="shoot-detail-item">
+            <div class="shoot-detail-label">촬영 세팅</div>
+            <div class="shoot-detail-value">12:00 ~ 14:00</div>
+          </div>
+          <div class="shoot-detail-item">
+            <div class="shoot-detail-label">본 촬영</div>
+            <div class="shoot-detail-value">14:00 ~ 18:00</div>
+          </div>
+          <div class="shoot-detail-item">
+            <div class="shoot-detail-label">주차</div>
+            <div class="shoot-detail-value">발렛 상의 필요</div>
+          </div>
+          <div class="shoot-detail-item">
+            <div class="shoot-detail-label">의상 가이드</div>
+            <div class="shoot-detail-value">메인 셰프: 흰색 면티<br>스텝: 올블랙</div>
+          </div>
+          <div class="shoot-detail-item">
+            <div class="shoot-detail-label">조명</div>
+            <div class="shoot-detail-value">창 밖 채광 + 라이트 운용<br>프랙티컬 라이트 활용</div>
+          </div>
+        </div>
+        <div class="shoot-notes">
+          <p>사운드: 제빙기 소음 체크 필요 (최대 30분까지 OFF 가능)</p>
+          <p>인터뷰 세팅: 바 테이블(추정) / 높이 조절 가능한 싱글 의자 필요 (탁자 높이 약 1m)</p>
+          <p>기타: 인터뷰 위치 백업 및 손님(고객) 위치 체크 필요</p>
+        </div>
+        <div style="background:#fff3e0; border-radius:10px; padding:12px 16px; margin-top:10px; display:flex; align-items:center; gap:12px;">
+          <span style="font-size:20px;">🎙️</span>
+          <div>
+            <div style="font-size:12px; font-weight:800; color:#f57c00;">내레이션 녹음 (촬영 마지막 30분)</div>
+            <div style="font-size:11.5px; color:#475569; margin-top:2px;">17:30 ~ 18:00 · 현장 녹음 / 조용한 공간 확보 필요</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 샘킴 -->
+    <div class="shoot-card">
+      <div class="shoot-header" style="background: linear-gradient(135deg, #4a148c, #6a1b9a);">
+        <div class="shoot-header-left">
+          <div class="shoot-avatar">샘</div>
+          <div class="shoot-info">
+            <h3>샘킴 셰프</h3>
+            <p>오스테리아 샘킴 · 합정</p>
+          </div>
+        </div>
+        <div class="shoot-time-badge">3/19 (목) 22:30 → 익일 04:30</div>
+      </div>
+      <div class="shoot-body">
+        <div class="shoot-detail-grid">
+          <div class="shoot-detail-item">
+            <div class="shoot-detail-label">촬영 장소</div>
+            <div class="shoot-detail-value">합정 오스테리아 샘킴 (2층)</div>
+          </div>
+          <div class="shoot-detail-item">
+            <div class="shoot-detail-label">촬영 세팅</div>
+            <div class="shoot-detail-value">22:30 ~ 24:30</div>
+          </div>
+          <div class="shoot-detail-item">
+            <div class="shoot-detail-label">본 촬영</div>
+            <div class="shoot-detail-value">24:30 ~ 04:30</div>
+          </div>
+          <div class="shoot-detail-item">
+            <div class="shoot-detail-label">주차</div>
+            <div class="shoot-detail-value">주차시설 활용 가능 여부 확인 필요</div>
+          </div>
+          <div class="shoot-detail-item">
+            <div class="shoot-detail-label">조명</div>
+            <div class="shoot-detail-value">촬영 시간대에 따라<br>채광 활용 여부 결정</div>
+          </div>
+          <div class="shoot-detail-item">
+            <div class="shoot-detail-label">촬영 시간</div>
+            <div class="shoot-detail-value">입장~종료 총 6시간<br>(스틸 촬영 포함)</div>
+          </div>
+        </div>
+        <div class="shoot-notes">
+          <p>참고: 촬영지별 톤(무드) 차별화 고민 필요</p>
+        </div>
+        <div style="background:#fff3e0; border-radius:10px; padding:12px 16px; margin-top:10px; display:flex; align-items:center; gap:12px;">
+          <span style="font-size:20px;">🎙️</span>
+          <div>
+            <div style="font-size:12px; font-weight:800; color:#f57c00;">내레이션 녹음 (촬영 마지막 30분)</div>
+            <div style="font-size:11.5px; color:#475569; margin-top:2px;">04:00 ~ 04:30 · 현장 녹음 / 조용한 공간 확보 필요</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 타임테이블 시각화 -->
+    <div class="timetable-wrap">
+      <div class="card-title" style="margin-bottom:16px;"><span class="icon">🕐</span>일별 촬영 타임테이블</div>
+      <div class="timetable-time-marks">
+        <div class="timetable-time-mark">12:00</div>
+        <div class="timetable-time-mark">14:00</div>
+        <div class="timetable-time-mark">16:00</div>
+        <div class="timetable-time-mark">18:00</div>
+        <div class="timetable-time-mark">20:00</div>
+        <div class="timetable-time-mark">22:00</div>
+        <div class="timetable-time-mark">00:00</div>
+        <div class="timetable-time-mark">02:00</div>
+        <div class="timetable-time-mark">04:30</div>
+      </div>
+      <!-- 유용욱 3/17 -->
+      <div class="timetable-row">
+        <div class="timetable-label">3/17 유용욱</div>
+        <div class="timetable-bar-wrap">
+          <!-- 21:30~23:30 세팅: from ~61.5%, duration ~16.7% -->
+          <div class="timetable-bar" style="left:61.5%; width:16.7%; background:#3949ab;">세팅</div>
+          <!-- 23:30~03:30 본촬영: from ~78.2%, duration ~33.3% (4h) -->
+          <div class="timetable-bar" style="left:78.2%; width:21.8%; background:#1a237e;">본촬영 (23:30~03:30)</div>
+        </div>
+      </div>
+      <!-- 김희은 3/18 -->
+      <div class="timetable-row">
+        <div class="timetable-label">3/18 김희은</div>
+        <div class="timetable-bar-wrap">
+          <!-- 12:00~14:00 세팅: from 0%, duration ~14.3% (2h/14h) -->
+          <div class="timetable-bar" style="left:0%; width:14.3%; background:#00897b;">세팅</div>
+          <!-- 14:00~18:00 본촬영: from ~14.3%, duration ~28.6% -->
+          <div class="timetable-bar" style="left:14.3%; width:28.6%; background:#004d40;">본촬영 (14:00~18:00)</div>
+        </div>
+      </div>
+      <!-- 샘킴 3/19 -->
+      <div class="timetable-row">
+        <div class="timetable-label">3/19 샘킴</div>
+        <div class="timetable-bar-wrap">
+          <!-- 22:30~24:30 세팅: from ~75%, duration ~14.3% -->
+          <div class="timetable-bar" style="left:74%; width:14.3%; background:#7b1fa2;">세팅</div>
+          <!-- 24:30~04:30 본촬영 -->
+          <div class="timetable-bar" style="left:88.3%; width:11.7%; background:#4a148c;">본촬영</div>
+        </div>
+      </div>
+      <div style="margin-top:14px; font-size:11px; color:#94a3b8;">* 타임바는 당일 12:00~다음날 04:30 기준 비율로 표시됩니다. 최종 콜타임은 PPM 후 확정됩니다.</div>
+    </div>
+
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TAB 3: 제작물 체크리스트 -->
+  <!-- ============================================================ -->
+  <div id="tab-checklist" class="tab-content">
+    <div class="section-title"><span class="dot"></span>제작물 체크리스트</div>
+
+    <div class="grid-2">
+      <div>
+        <!-- 영상 제작물 -->
+        <div class="card" style="margin-bottom:20px;">
+          <div class="card-title"><span class="icon">🎬</span>영상 제작물</div>
+          <div class="progress-label"><span>진행률</span><span id="video-progress-label">0 / 4</span></div>
+          <div class="progress-bar-wrap"><div class="progress-bar" id="video-progress-bar" style="width:0%"></div></div>
+
+          <div class="section-divider">메인 & 서브 영상</div>
+          <div class="checklist">
+            <div class="checklist-item" id="item-v1">
+              <input type="checkbox" onchange="updateCheck(this,'item-v1','video')">
+              <div class="checklist-num">1</div>
+              <div class="checklist-content">
+                <div class="checklist-title">Main 영상광고 — 45초 × 1편</div>
+                <div class="checklist-sub">셰프 3인 혼합 편집 / 카피A(추천) or B 적용 / NA 포함</div>
+              </div>
+            </div>
+            <div class="checklist-item" id="item-v2">
+              <input type="checkbox" onchange="updateCheck(this,'item-v2','video')">
+              <div class="checklist-num">2</div>
+              <div class="checklist-content">
+                <div class="checklist-title">Sub 릴레이 영상 — 30초 × 1편</div>
+                <div class="checklist-sub">셰프 릴레이 형식 / 카피: "유니세프 크루, [이름] 셰프입니다"</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-divider" style="margin-top:10px;">인터뷰 영상</div>
+          <div class="checklist">
+            <div class="checklist-item" id="item-v3">
+              <input type="checkbox" onchange="updateCheck(this,'item-v3','video')">
+              <div class="checklist-num">3</div>
+              <div class="checklist-content">
+                <div class="checklist-title">인터뷰 영상 — 3분 × 3편</div>
+                <div class="checklist-sub">셰프별 각 1편 / 유니세프 인증물품 소감 + 활용 방법 포함</div>
+              </div>
+            </div>
+            <div class="checklist-item" id="item-v4">
+              <input type="checkbox" onchange="updateCheck(this,'item-v4','video')">
+              <div class="checklist-num">4</div>
+              <div class="checklist-content">
+                <div class="checklist-title">인터뷰 재편집 — 1분 × 3편</div>
+                <div class="checklist-sub">인터뷰 영상 숏버전 재편집 / 셰프별 각 1편</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 카피 요약 -->
+        <div class="copy-card">
+          <div class="card-title"><span class="icon">📝</span>카피 요약</div>
+
+          <!-- 메인 카피 -->
+          <div style="background:#e8f4fd; border-radius:10px; padding:12px 16px; margin-bottom:14px; text-align:center;">
+            <div style="font-size:10px; font-weight:800; color:#009EDB; text-transform:uppercase; letter-spacing:0.8px; margin-bottom:5px;">자막 / 메인 카피</div>
+            <div style="font-size:15px; font-weight:800; color:#003f7a;">"유니세프 크루가 된다는 건 –"</div>
+          </div>
+
+          <!-- A/B 탭 -->
+          <div style="display:flex; gap:6px; margin-bottom:12px;">
+            <button onclick="switchCopy('A')" id="copy-tab-A"
+              style="flex:1; padding:7px; border-radius:8px; border:2px solid #009EDB; background:#009EDB; color:#fff; font-size:12px; font-weight:800; cursor:pointer;">
+              A안 (추천)
+            </button>
+            <button onclick="switchCopy('B')" id="copy-tab-B"
+              style="flex:1; padding:7px; border-radius:8px; border:2px solid #009EDB; background:#fff; color:#009EDB; font-size:12px; font-weight:800; cursor:pointer;">
+              B안
+            </button>
+          </div>
+
+          <!-- A안 -->
+          <div id="copy-panel-A">
+            <div class="copy-chef">
+              <div class="copy-chef-name">🧑‍🍳 샘킴</div>
+              <div class="copy-chef-text">"정직한 재료를 향한 내 <b>철학</b>이<br>어린이를 지켜주는 힘이 되는 일"</div>
+            </div>
+            <div class="copy-chef" style="border-left-color:#00897b">
+              <div class="copy-chef-name">👩‍🍳 김희은</div>
+              <div class="copy-chef-text">"내 직업에 대한 <b>열정</b>이<br>누군가의 내일을 꿈꾸게 해주는 일"</div>
+            </div>
+            <div class="copy-chef" style="border-left-color:#7b1fa2">
+              <div class="copy-chef-name">👨‍🍳 유용욱</div>
+              <div class="copy-chef-text">"열기를 견디는 내 <b>진심</b>이<br>어린이의 온기가 되어주는 일"</div>
+            </div>
+          </div>
+
+          <!-- B안 -->
+          <div id="copy-panel-B" style="display:none;">
+            <div class="copy-chef" style="border-left-color:#f57c00">
+              <div class="copy-chef-name">🧑‍🍳 샘킴</div>
+              <div class="copy-chef-text">"정직한 재료를 향한 내 <b>가게의 철학</b>이<br>어린이를 지켜주는 힘이 되는 일"</div>
+            </div>
+            <div class="copy-chef" style="border-left-color:#f57c00">
+              <div class="copy-chef-name">👩‍🍳 김희은</div>
+              <div class="copy-chef-text">"내 직업에 대한 <b>매장의 열정</b>이<br>누군가의 내일을 꿈꾸게 해주는 일"</div>
+            </div>
+            <div class="copy-chef" style="border-left-color:#f57c00">
+              <div class="copy-chef-name">👨‍🍳 유용욱</div>
+              <div class="copy-chef-text">"열기를 견디는 내 <b>일터의 진심</b>이<br>어린이의 온기가 되어주는 일"</div>
+            </div>
+          </div>
+
+          <div class="copy-na">
+            "당신의 프로정신이 어린이들을 향할 때<br>
+            비로소 유니세프 크루라는 이름을 얻습니다"<br>
+            <span style="font-size:12px; opacity:0.7; margin-top:4px; display:block;">프로의 자부심이 어린이들의 기적이 됩니다.</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <!-- 스틸 제작물 -->
+        <div class="card" style="margin-bottom:20px;">
+          <div class="card-title"><span class="icon">📸</span>스틸 제작물 (4/1 스튜디오 예정)</div>
+          <div class="progress-label"><span>진행률</span><span id="still-progress-label">0 / 3</span></div>
+          <div class="progress-bar-wrap"><div class="progress-bar" id="still-progress-bar" style="width:0%"></div></div>
+
+          <div class="checklist">
+            <div class="checklist-item" id="item-s5">
+              <input type="checkbox" onchange="updateCheck(this,'item-s5','still')">
+              <div class="checklist-num">5</div>
+              <div class="checklist-content">
+                <div class="checklist-title">셰프별 단독 포즈</div>
+                <div class="checklist-sub">자연스러운 연동 촬영 or 롤지 배경 촬영 중 택1</div>
+              </div>
+            </div>
+            <div class="checklist-item" id="item-s6">
+              <input type="checkbox" onchange="updateCheck(this,'item-s6','still')">
+              <div class="checklist-num">6</div>
+              <div class="checklist-content">
+                <div class="checklist-title">셰프 & 현판 포즈</div>
+                <div class="checklist-sub">유니세프 크루 현판과 함께 / 스튜디오 세팅</div>
+              </div>
+            </div>
+            <div class="checklist-item" id="item-s7">
+              <input type="checkbox" onchange="updateCheck(this,'item-s7','still')">
+              <div class="checklist-num">7</div>
+              <div class="checklist-content">
+                <div class="checklist-title">현판 별도 촬영</div>
+                <div class="checklist-sub">유니세프 크루 현판 단독 스틸</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 전체 진행률 -->
+        <div class="card">
+          <div class="card-title"><span class="icon">📊</span>전체 제작물 진행률</div>
+          <div style="text-align:center; padding:20px 0;">
+            <svg viewBox="0 0 120 120" width="120" height="120" style="display:block; margin:0 auto;">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#e2e8f0" stroke-width="12"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#009EDB" stroke-width="12"
+                stroke-dasharray="314.16" stroke-dashoffset="314.16"
+                id="overall-circle"
+                stroke-linecap="round"
+                transform="rotate(-90 60 60)"/>
+              <text x="60" y="65" text-anchor="middle" font-size="22" font-weight="900" fill="#003f7a" id="overall-pct">0%</text>
+            </svg>
+            <div style="font-size:13px; color:#64748b; margin-top:10px;" id="overall-label">0 / 7 완료</div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px;">
+            <div style="background:#e8f4fd; border-radius:10px; padding:14px; text-align:center;">
+              <div style="font-size:24px; font-weight:900; color:#009EDB;" id="video-count">0/4</div>
+              <div style="font-size:12px; color:#64748b;">영상 제작물</div>
+            </div>
+            <div style="background:#f3e5f5; border-radius:10px; padding:14px; text-align:center;">
+              <div style="font-size:24px; font-weight:900; color:#7b1fa2;" id="still-count">0/3</div>
+              <div style="font-size:12px; color:#64748b;">스틸 제작물</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- TAB 4: 로케이션 & 소품 -->
+  <!-- ============================================================ -->
+  <div id="tab-location" class="tab-content">
+    <div class="section-title"><span class="dot"></span>로케이션 & 소품 체크리스트</div>
+
+    <!-- 로케이션 -->
+    <div class="card" style="margin-bottom:20px;">
+      <div class="card-title"><span class="icon">🗺️</span>로케이션 현황</div>
+    </div>
+
+    <div class="grid-2">
+      <!-- SOUL -->
+      <div class="location-card">
+        <div class="location-header" style="background:linear-gradient(135deg,#004d40,#00695c);">
+          <div>
+            <div class="location-name">SOUL</div>
+            <div class="location-sub">해방촌 (용산) · 지하 2층</div>
+          </div>
+          <div class="location-status">3/18(수) 촬영</div>
+        </div>
+        <div class="location-body">
+          <div class="loc-detail-grid">
+            <div class="loc-detail-item">
+              <div class="loc-detail-label">촬영 셰프</div>
+              <div class="loc-detail-value">김희은 셰프</div>
+            </div>
+            <div class="loc-detail-item">
+              <div class="loc-detail-label">촬영 시간</div>
+              <div class="loc-detail-value">12:00 ~ 18:00 (총 6시간)</div>
+            </div>
+            <div class="loc-detail-item">
+              <div class="loc-detail-label">주차</div>
+              <div class="loc-detail-value">발렛 상의</div>
+            </div>
+            <div class="loc-detail-item">
+              <div class="loc-detail-label">메인 인터뷰</div>
+              <div class="loc-detail-value">바 테이블 (추정)</div>
+            </div>
+          </div>
+          <div class="loc-notes-list">
+            <ul>
+              <li>인터뷰 의자: 높이 조절 가능한 싱글 의자 필요 (탁자 높이 약 1m)</li>
+              <li>제빙기 소음 체크 필요 (최대 30분 OFF 가능)</li>
+              <li>창 밖 채광 + 프랙티컬 라이트 활용</li>
+              <li>인터뷰 위치 백업 및 손님 위치 체크 필요</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- I-MOK -->
+      <div class="location-card">
+        <div class="location-header" style="background:linear-gradient(135deg,#1a237e,#283593);">
+          <div>
+            <div class="location-name">I-MOK 스모크다이닝</div>
+            <div class="location-sub">신사동 · 2층</div>
+          </div>
+          <div class="location-status">3/17(화) 촬영</div>
+        </div>
+        <div class="location-body">
+          <div class="loc-detail-grid">
+            <div class="loc-detail-item">
+              <div class="loc-detail-label">촬영 셰프</div>
+              <div class="loc-detail-value">유용욱 셰프</div>
+            </div>
+            <div class="loc-detail-item">
+              <div class="loc-detail-label">촬영 시간</div>
+              <div class="loc-detail-value">21:30 ~ 익일 03:30</div>
+            </div>
+            <div class="loc-detail-item">
+              <div class="loc-detail-label">주차</div>
+              <div class="loc-detail-value">1주차 / 주변 사설 주차</div>
+            </div>
+            <div class="loc-detail-item">
+              <div class="loc-detail-label">번외 컷</div>
+              <div class="loc-detail-value">장작 피우기 (16:30~17:00)</div>
+            </div>
+          </div>
+          <div class="loc-notes-list">
+            <ul>
+              <li>간접등 활용, 입체적 깊이감 / 오른쪽 주방 입구 형광 백</li>
+              <li>환풍/설비 21시 이후 작동 불가 — 소음 이슈 현장 확인 필요</li>
+              <li>방석/레벨 의자 준비 권장</li>
+              <li>조리 촬영 시 테이블 소형 화로로 훈연 연출 가능</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 오스테리아 샘킴 -->
+      <div class="location-card">
+        <div class="location-header" style="background:linear-gradient(135deg,#4a148c,#6a1b9a);">
+          <div>
+            <div class="location-name">오스테리아 샘킴</div>
+            <div class="location-sub">합정 · 2층</div>
+          </div>
+          <div class="location-status">3/19(목) 촬영</div>
+        </div>
+        <div class="location-body">
+          <div class="loc-detail-grid">
+            <div class="loc-detail-item">
+              <div class="loc-detail-label">촬영 셰프</div>
+              <div class="loc-detail-value">샘킴 셰프</div>
+            </div>
+            <div class="loc-detail-item">
+              <div class="loc-detail-label">촬영 시간</div>
+              <div class="loc-detail-value">22:30 ~ 익일 04:30</div>
+            </div>
+            <div class="loc-detail-item">
+              <div class="loc-detail-label">주차</div>
+              <div class="loc-detail-value">주차시설 활용 가능 여부 확인 필요</div>
+            </div>
+            <div class="loc-detail-item">
+              <div class="loc-detail-label">조명</div>
+              <div class="loc-detail-value">촬영 시간대에 따라 채광 결정</div>
+            </div>
+          </div>
+          <div class="loc-notes-list">
+            <ul>
+              <li>촬영지별 톤/무드 차별화 고민 필요</li>
+              <li>총 6시간 (스틸 촬영 포함)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 뜨라또리아 (취소) -->
+      <div class="location-card">
+        <div class="location-header" style="background:linear-gradient(135deg,#616161,#757575);">
+          <div>
+            <div class="location-name" style="opacity:0.7;">뜨라또리아 샘킴</div>
+            <div class="location-sub" style="opacity:0.7;">도산대로 · 2층</div>
+          </div>
+          <div class="location-status cancel">주차 이슈 취소 검토</div>
+        </div>
+        <div class="location-body">
+          <div class="loc-notes-list">
+            <ul>
+              <li>타워 주차 높이 이슈로 제외 검토 / "주차 너무 낮아 Cancel" 메모</li>
+              <li>대체 로케이션 필요 시 재검토</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 소품 테이블 -->
+    <div class="card" style="margin-top:4px;">
+      <div class="card-title"><span class="icon">🧰</span>소품 리스트</div>
+      <table class="props-table">
         <thead>
           <tr>
-            <th>항목</th>
-            <th>연출감독 의도</th>
-            <th>기술 파트 협의 포인트</th>
-            <th>상태</th>
+            <th>아이템</th>
+            <th>적용 범위</th>
+            <th>사양/사이즈</th>
+            <th>확인 사항</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td class="td-key">흑백 촬영 방식</td>
-            <td>컬러로 찍고 후반 흑백 변환 <strong>권장</strong></td>
-            <td>S-Log3 레코딩 후 그레이딩에서 처리 — 재편집 유연성 확보</td>
-            <td><span class="pill pill-gold">협의</span></td>
+            <td><strong>셰프복 부착 배지</strong><br><small>(패치/버클/버튼)</small></td>
+            <td>전체</td>
+            <td>BeHave 디자인 확정 후 형태 결정<br>가슴·팔뚝 부착</td>
+            <td><span class="badge badge-orange">제작 여부 확정 필요</span><br>노출 방식 유니세프 협의</td>
           </tr>
           <tr>
-            <td class="td-key">DOF 전략</td>
-            <td>인물 클로즈업 T1.8~T2 / 식재료 T2.8</td>
-            <td>주방 공간에서 T2 유지 가능한 조명 출력 계산 필요</td>
-            <td><span class="pill pill-blue">확인</span></td>
+            <td><strong>유니세프 크루 액자</strong></td>
+            <td>전체</td>
+            <td>15×15cm / 탁자형 + 벽부착 겸용<br>BeHave 디자인 확정</td>
+            <td><span class="badge badge-blue">인터뷰 시 노출 위치 확정</span></td>
           </tr>
           <tr>
-            <td class="td-key">불꽃·연기 씬 (유용욱)</td>
-            <td>그릴 불꽃 리얼하게. 스모크 머신 병행 검토</td>
-            <td>역광 활용 시 노출 기준 합의 필요. 하이라이트 클리핑 방지</td>
-            <td><span class="pill pill-gold">협의</span></td>
+            <td><strong>문 부착 스티커</strong></td>
+            <td>전체</td>
+            <td>출입문 부착 가능한 스티커 형태</td>
+            <td><span class="badge badge-orange">사이즈·문구·부착 위치 확정</span></td>
           </tr>
           <tr>
-            <td class="td-key">카메라 무브먼트</td>
-            <td>다큐 feel — 핸드헬드 + 슬라이더 혼용</td>
-            <td>핸드헬드 시 ISO 상승 불가피 — 촬영감독 ISO 전략 확인</td>
-            <td><span class="pill pill-blue">확인</span></td>
+            <td><strong>높이 조절 의자</strong></td>
+            <td>Soul (김희은)</td>
+            <td>싱글 의자 (높이 조절 가능)<br>탁자 높이 약 1m 대응</td>
+            <td><span class="badge badge-green">현장 컨셉 맞춰 선택</span></td>
           </tr>
           <tr>
-            <td class="td-key">NA 배음 시점</td>
-            <td>셰프 독백 → NA 이어지는 구조</td>
-            <td>오디오 동기 타임코드. 셰프 대사는 현장 녹음 병행</td>
-            <td><span class="pill pill-gold">협의</span></td>
+            <td><strong>레벨 조절용 방석/보조 의자</strong></td>
+            <td>I-mok (유용욱)</td>
+            <td>인터뷰이 높이/레벨 조절</td>
+            <td><span class="badge badge-blue">카메라 높이 기준 현장 확정</span></td>
+          </tr>
+          <tr>
+            <td><strong>소형 화로 (훈연 연출)</strong></td>
+            <td>I-mok (필요 시)</td>
+            <td>테이블 위 사용 가능한 소형 화로</td>
+            <td><span class="badge badge-red">안전/연기/환기 가능 여부 사전 확인</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 의상 가이드 -->
+    <div class="card" style="margin-top:20px;">
+      <div class="card-title"><span class="icon">👔</span>의상 가이드</div>
+      <table class="props-table">
+        <thead>
+          <tr>
+            <th>대상</th>
+            <th>로케이션</th>
+            <th>룩/아이템</th>
+            <th>비고</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>김희은 셰프</strong></td>
+            <td>Soul (해방촌)</td>
+            <td>흰색 면티</td>
+            <td>배지/버튼 부착 여부 — 소품 확정 후 결정</td>
+          </tr>
+          <tr>
+            <td><strong>스텝 전체</strong></td>
+            <td>Soul</td>
+            <td>올블랙 (상하의)</td>
+            <td>현장 스태프/보조출연 톤 일관성</td>
+          </tr>
+          <tr>
+            <td><strong>유용욱 셰프</strong></td>
+            <td>I-mok (신사동)</td>
+            <td>블랙 셰프복 (기본) / 흰색 셰프복 (촬영용 가능)</td>
+            <td>유니세프 취지 버튼(제작) 적용</td>
+          </tr>
+          <tr>
+            <td><strong>샘킴 셰프 / 전체</strong></td>
+            <td>전체</td>
+            <td>추후 확정 필요</td>
+            <td>유니세프 협의 후 확정</td>
           </tr>
         </tbody>
       </table>
     </div>
   </div>
-
-</div><!-- /phase-pre -->
-
-<div class="section-divider"></div>
-
-
-<!-- ══ PHASE: SCHEDULE ══ -->
-<div class="phase-section show" id="phase-schedule">
-
-  <div class="section">
-    <div class="section-header">
-      <div class="section-num">04</div>
-      <div class="section-title">확정 촬영 일정 — 셰프별 타임테이블</div>
-      <div class="section-tag">SHOOT SCHEDULE</div>
-    </div>
-
-    <div class="callout red" style="margin-bottom:16px;">
-      <div class="callout-label">⚠ 중요 — 심야 촬영 2회</div>
-      <strong>유용욱(3/17), 샘킴(3/19) 두 편은 자정 넘어 새벽 4시까지 심야 촬영</strong>입니다. 스태프 인원 배치, 식사·간식, 주차 등 심야 현장 운영 플랜 별도 수립 필요.
-    </div>
-
-    <div class="grid-3" style="margin-bottom:20px;">
-
-      <!-- 유용욱 -->
-      <div class="shoot-card night">
-        <div class="shoot-card-label">
-          <span>3/17(화) · CHEF 01</span>
-          <span class="night-badge">🌙 심야</span>
-        </div>
-        <div class="shoot-chef">유용욱</div>
-        <div class="shoot-location">📍 신사동 이목스모크다이닝</div>
-        <div class="shoot-timeline">
-          <div class="shoot-slot">
-            <div class="shoot-time">21:30</div>
-            <div class="shoot-event slot-setup">촬영 세팅 시작</div>
-          </div>
-          <div class="shoot-slot">
-            <div class="shoot-time">23:30</div>
-            <div class="shoot-event slot-shoot">🎬 본촬영 시작</div>
-          </div>
-          <div class="shoot-slot">
-            <div class="shoot-time">~03:30</div>
-            <div class="shoot-event slot-wrap">촬영 종료 · 랩</div>
-          </div>
-        </div>
-        <div style="margin-top:12px; padding:8px 10px; background:rgba(255,255,255,0.05); font-size:0.74rem; color:#aaa; line-height:1.6;">
-          그릴·불꽃 씬 중심. 스모크다이닝 특성상 환기 체계 확인 필요. 심야 영업 후 촬영.
-        </div>
-      </div>
-
-      <!-- 김희은 -->
-      <div class="shoot-card day">
-        <div class="shoot-card-label">
-          <span>3/18(수) · CHEF 02</span>
-          <span class="day-badge">☀ 오후</span>
-        </div>
-        <div class="shoot-chef">김희은</div>
-        <div class="shoot-location">📍 용산 소울</div>
-        <div class="shoot-timeline">
-          <div class="shoot-slot">
-            <div class="shoot-time">12:00</div>
-            <div class="shoot-event slot-setup">촬영 세팅 시작</div>
-          </div>
-          <div class="shoot-slot">
-            <div class="shoot-time">14:00</div>
-            <div class="shoot-event slot-shoot">🎬 본촬영 시작</div>
-          </div>
-          <div class="shoot-slot">
-            <div class="shoot-time">~18:00</div>
-            <div class="shoot-event slot-wrap">촬영 종료 · 랩</div>
-          </div>
-        </div>
-        <div style="margin-top:12px; padding:8px 10px; background:rgba(255,255,255,0.05); font-size:0.74rem; color:#aaa; line-height:1.6;">
-          오후 자연광 활용 가능. 세팅~본촬영 총 6시간. 3편 중 유일한 주간 촬영.
-        </div>
-      </div>
-
-      <!-- 샘킴 -->
-      <div class="shoot-card night">
-        <div class="shoot-card-label">
-          <span>3/19(목) · CHEF 03</span>
-          <span class="night-badge">🌙 심야</span>
-        </div>
-        <div class="shoot-chef">샘킴</div>
-        <div class="shoot-location">📍 합정 오스테리아</div>
-        <div class="shoot-timeline">
-          <div class="shoot-slot">
-            <div class="shoot-time">22:30</div>
-            <div class="shoot-event slot-setup">촬영 세팅 시작</div>
-          </div>
-          <div class="shoot-slot">
-            <div class="shoot-time">24:30</div>
-            <div class="shoot-event slot-shoot">🎬 본촬영 시작</div>
-          </div>
-          <div class="shoot-slot">
-            <div class="shoot-time">~04:30</div>
-            <div class="shoot-event slot-wrap">촬영 종료 · 랩</div>
-          </div>
-        </div>
-        <div style="margin-top:12px; padding:8px 10px; background:rgba(255,255,255,0.05); font-size:0.74rem; color:#aaa; line-height:1.6;">
-          자정 이후 본촬영. 식재료·정직한 손 씬 중심. 레스토랑 영업 종료 후 진입.
-        </div>
-      </div>
-
-    </div>
-
-    <div class="card">
-      <div class="card-title">심야 촬영 — 연출감독 특별 체크리스트</div>
-      <div class="cl-list">
-        <div class="cl-item" onclick="toggleCL(this)">
-          <div class="cl-box">✓</div>
-          <div class="cl-text"><strong>스태프 야간 수당 & 교통편 확인</strong><span>새벽 4시 이후 대중교통 없음. 차량 또는 택시비 지원 계획 수립</span></div>
-          <div class="cl-badge badge-must">MUST</div>
-        </div>
-        <div class="cl-item" onclick="toggleCL(this)">
-          <div class="cl-box">✓</div>
-          <div class="cl-text"><strong>셰프 체력 관리 — 핵심 대사 컷 우선 배치</strong><span>심야 촬영 특성상 새벽 2~3시 이후 셰프 집중력 저하. MUST 컷은 자정 전후 배치</span></div>
-          <div class="cl-badge badge-must">MUST</div>
-        </div>
-        <div class="cl-item" onclick="toggleCL(this)">
-          <div class="cl-box">✓</div>
-          <div class="cl-text"><strong>이목스모크다이닝 — 불꽃·그릴 야간 촬영 허가</strong><span>건물 관리실 또는 임대인 동의. 소방 설비 접근성 확인</span></div>
-          <div class="cl-badge badge-must">MUST</div>
-        </div>
-        <div class="cl-item" onclick="toggleCL(this)">
-          <div class="cl-box">✓</div>
-          <div class="cl-text"><strong>심야 주차 & 장비 반입 동선</strong><span>신사동·합정 모두 심야 주차 가능 여부 사전 확인</span></div>
-          <div class="cl-badge badge-prep">PREP</div>
-        </div>
-        <div class="cl-item" onclick="toggleCL(this)">
-          <div class="cl-box">✓</div>
-          <div class="cl-text"><strong>3일 연속 촬영 — 스태프 피로도 관리</strong><span>17(화) 새벽 3:30 → 18(수) 오후 12시 콜타임. 최소 8시간 확보. 핵심 스태프 동일 인원 유지 여부 확인</span></div>
-          <div class="cl-badge badge-key">KEY</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="section-header" style="margin-top:32px;">
-      <div class="section-num">05</div>
-      <div class="section-title">전체 프로덕션 캘린더</div>
-      <div class="section-tag">PRODUCTION CALENDAR</div>
-    </div>
-
-    <div class="card">
-      <div style="display:grid; gap:0;">
-        <div class="cal-row c-key">
-          <div class="cal-date"><strong>2/26(수)</strong><span style="color:var(--unicef-dark);font-family:'IBM Plex Mono',monospace;font-size:0.6rem;">TODAY</span></div>
-          <div class="cal-event">영상 3차 제안 (A·B·C안)<small>현 제안서 기준. 방향 결정 필요</small></div>
-        </div>
-        <div class="cal-row c-normal">
-          <div class="cal-date"><strong>3/초순</strong></div>
-          <div class="cal-event">영상/스틸 PPM<small>촬영감독·조명감독·스틸 작가 전체 합류. 세부 설정 최종 확정</small></div>
-        </div>
-        <div class="cal-row c-normal">
-          <div class="cal-date"><strong>3/초순</strong></div>
-          <div class="cal-event">인증물품 스틸 촬영<small>유니세프 크루 뱃지·현판 등 인증물품 제품 촬영</small></div>
-        </div>
-        <div class="cal-row c-shoot">
-          <div class="cal-date"><strong>3/17(화)</strong><span style="color:#6060D0;font-family:'IBM Plex Mono',monospace;font-size:0.6rem;">🌙 심야</span></div>
-          <div class="cal-event">유용욱 촬영 — 신사동 이목스모크다이닝<small>세팅 21:30 / 본촬영 23:30~03:30</small></div>
-        </div>
-        <div class="cal-row c-shoot">
-          <div class="cal-date"><strong>3/18(수)</strong><span style="color:#50A050;font-family:'IBM Plex Mono',monospace;font-size:0.6rem;">☀ 오후</span></div>
-          <div class="cal-event">김희은 촬영 — 용산 소울<small>세팅 12:00 / 본촬영 14:00~18:00</small></div>
-        </div>
-        <div class="cal-row c-shoot">
-          <div class="cal-date"><strong>3/19(목)</strong><span style="color:#6060D0;font-family:'IBM Plex Mono',monospace;font-size:0.6rem;">🌙 심야</span></div>
-          <div class="cal-event">샘킴 촬영 — 합정 오스테리아<small>세팅 22:30 / 본촬영 24:30~04:30</small></div>
-        </div>
-        <div class="cal-row c-normal">
-          <div class="cal-date"><strong>3/하순</strong></div>
-          <div class="cal-event">영상 1차 시사<small>편집 러프컷 클라이언트 시사</small></div>
-        </div>
-        <div class="cal-row c-normal">
-          <div class="cal-date"><strong>3/하순~4/초</strong></div>
-          <div class="cal-event">랜딩페이지 제안 1차 · 편집본 for 랜딩페이지<small>영상 편집본과 랜딩페이지 연동</small></div>
-        </div>
-        <div class="cal-row c-normal">
-          <div class="cal-date"><strong>4/중순</strong></div>
-          <div class="cal-event">영상 2차 시사 · 랜딩페이지 시연<small>전체 캠페인 소재 종합 검토</small></div>
-        </div>
-        <div class="cal-row c-deadline">
-          <div class="cal-date"><strong>4/하순</strong></div>
-          <div class="cal-event">소재 전달 · 캠페인 START<small>최종 납품 완료. 온에어 시작</small></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-</div><!-- /phase-schedule -->
-
-<div class="section-divider"></div>
-
-<!-- ══ PHASE: DELIVERABLES ══ -->
-<div class="phase-section show" id="phase-deliver">
-
-  <div class="section">
-    <div class="section-header">
-      <div class="section-num">06</div>
-      <div class="section-title">제작물 리스트 — 전체 7종</div>
-      <div class="section-tag">DELIVERABLES</div>
-    </div>
-
-    <div class="callout blue" style="margin-bottom:16px;">
-      <div class="callout-label">Key Message (확정 전)</div>
-      <strong>"프로의 자부심이 아이들의 기적이 됩니다"</strong> 또는 <strong>"나의 일터, 세상 아이들에게 주는 희망"</strong> — 두 방향 중 클라이언트 최종 결정 필요. 키 메시지가 확정되어야 ❶❷ 제작 방향이 완전히 고정됨.
-    </div>
-
-    <div style="display:grid; gap:10px; margin-bottom:20px;">
-
-      <div class="deliverable-card">
-        <div class="deliv-num">❶</div>
-        <div class="deliv-content">
-          <div class="deliv-title">영상광고</div>
-          <div class="deliv-spec">45초 × 1편</div>
-          <div class="deliv-note">A안 기준 3인 셰프 릴레이 마스터 편. 흑백 + UNICEF 블루 컬러 전환 구조. TV CM 및 디지털 납품.</div>
-        </div>
-        <div class="cl-badge badge-must">MUST</div>
-      </div>
-
-      <div class="deliverable-card">
-        <div class="deliv-num">❷</div>
-        <div class="deliv-content">
-          <div class="deliv-title">인터뷰 영상</div>
-          <div class="deliv-spec">3분 × 3편 (셰프별)</div>
-          <div class="deliv-note">예상 질문: (1) 자영업자의 애환 (2) 유니세프 활동 참여 이유 (3) 셰프에게 기부란? — 상세 질문지 추후 제안 예정. 랜딩페이지 및 소셜 콘텐츠용.</div>
-        </div>
-        <div class="cl-badge badge-key">KEY</div>
-      </div>
-
-      <div class="deliverable-card">
-        <div class="deliv-num">❸</div>
-        <div class="deliv-content">
-          <div class="deliv-title">메이킹 필름 (촬영장 스케치)</div>
-          <div class="deliv-spec">1분 30초 × 1편</div>
-          <div class="deliv-note">3일 촬영 현장 스케치. BTS 콘텐츠. 소셜 바이럴 목적. 메이킹 전담 촬영자 또는 카메라 1대 추가 필요 — 촬영팀과 사전 협의.</div>
-        </div>
-        <div class="cl-badge badge-prep">PREP</div>
-      </div>
-
-      <div class="deliverable-card">
-        <div class="deliv-num">❹</div>
-        <div class="deliv-content">
-          <div class="deliv-title">셰프 재편집</div>
-          <div class="deliv-spec">10초 × 3편 (셰프별)</div>
-          <div class="deliv-note">45초 마스터 편을 셰프별 10초 단독 컷으로 재편집. 소셜 광고 운영용. 45초 컷다운이므로 별도 촬영 없이 편집으로 해결.</div>
-        </div>
-        <div class="cl-badge badge-prep">PREP</div>
-      </div>
-
-    </div>
-
-    <div class="section-header" style="margin-top:24px; margin-bottom:14px;">
-      <div style="font-size:0.9rem; font-weight:700;">스틸 사진 — 3종</div>
-    </div>
-
-    <div class="grid-3">
-      <div class="deliverable-card" style="flex-direction:column;">
-        <div style="display:flex; gap:12px; align-items:flex-start;">
-          <div class="deliv-num">❺</div>
-          <div class="deliv-content">
-            <div class="deliv-title">셰프별 단독 포즈</div>
-            <div class="deliv-spec">Long Shot · 3인</div>
-            <div class="deliv-note">유니세프 크루 인증 분위기. 각 셰프 레스토랑 배경.</div>
-          </div>
-        </div>
-      </div>
-      <div class="deliverable-card" style="flex-direction:column;">
-        <div style="display:flex; gap:12px; align-items:flex-start;">
-          <div class="deliv-num">❻</div>
-          <div class="deliv-content">
-            <div class="deliv-title">셰프 + 현판 포즈</div>
-            <div class="deliv-spec">셰프 × 현판 · 3인</div>
-            <div class="deliv-note">유니세프 크루 현판과 함께하는 인증샷. 온·오프라인 홍보 소재.</div>
-          </div>
-        </div>
-      </div>
-      <div class="deliverable-card" style="flex-direction:column;">
-        <div style="display:flex; gap:12px; align-items:flex-start;">
-          <div class="deliv-num">❼</div>
-          <div class="deliv-content">
-            <div class="deliv-title">현판 별도 촬영</div>
-            <div class="deliv-spec">제품 스틸</div>
-            <div class="deliv-note">유니세프 크루 인증 현판 단독 제품 컷. 웹·인쇄 사용.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="card" style="margin-top:16px;">
-      <div class="card-title">제작물별 촬영 일정 연계</div>
-      <table class="data-table">
-        <thead>
-          <tr><th>제작물</th><th>관련 촬영일</th><th>담당</th><th>비고</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="td-key">❶ 45초 영상광고</td>
-            <td class="td-mono">3/17·18·19</td>
-            <td>메인 촬영팀</td>
-            <td>3일 전체 촬영분 편집</td>
-          </tr>
-          <tr>
-            <td class="td-key">❷ 인터뷰 영상 3분×3</td>
-            <td class="td-mono">3/17·18·19</td>
-            <td>메인 촬영팀</td>
-            <td>본촬영 전후 별도 인터뷰 시간 확보 필요</td>
-          </tr>
-          <tr>
-            <td class="td-key">❸ 메이킹 필름</td>
-            <td class="td-mono">3/17·18·19</td>
-            <td>메이킹 전담 카메라</td>
-            <td>추가 카메라 1대 또는 전담 인원 필요</td>
-          </tr>
-          <tr>
-            <td class="td-key">❹ 10초 재편집×3</td>
-            <td>—</td>
-            <td>편집팀</td>
-            <td>❶ 편집 완료 후 컷다운. 추가 촬영 불필요</td>
-          </tr>
-          <tr>
-            <td class="td-key">❺❻❼ 스틸 3종</td>
-            <td class="td-mono">3/17·18·19</td>
-            <td>스틸 전담 작가</td>
-            <td>현판 포즈는 인증물품 스틸 촬영일과 통합 가능 검토</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="callout gold" style="margin-top:14px;">
-      <div class="callout-label">인터뷰 촬영 시간 확보 — 연출감독 주의</div>
-      ❷ 인터뷰 영상(3분×3편)은 본촬영과 별도 세팅이 필요하다. <strong>심야 촬영 현장(유용욱·샘킴)에서 자정 넘어 인터뷰를 진행하면 셰프 컨디션 리스크가 크다.</strong> 인터뷰는 세팅 전 또는 촬영 초반(에너지 높을 때) 배치를 강력 권장. 타임테이블 조정 검토 필요.
-    </div>
-  </div>
-
-</div><!-- /phase-deliver -->
-
-<div class="section-divider"></div>
-<!-- ══ PHASE: SCENE ══ -->
-<div class="phase-section show" id="phase-scene">
-
-  <div class="section">
-    <div class="section-header">
-      <div class="section-num">07</div>
-      <div class="section-title">씬별 연출 지시 체크리스트</div>
-      <div class="section-tag">SCENE DIRECTION</div>
-    </div>
-
-    <!-- SAM KIM -->
-    <div class="callout dark" style="margin-bottom:14px;">
-      <div class="callout-label">SCENE A-1 — 샘킴 편</div>
-      <strong>핵심 감정: 절제된 철학자. 말보다 손이 먼저 말한다.</strong>
-    </div>
-
-    <div class="cl-list" style="margin-bottom:20px;">
-      <div class="cl-item" onclick="toggleCL(this)">
-        <div class="cl-box">✓</div>
-        <div class="cl-text"><strong>오프닝 — 식재료 클로즈업 3컷</strong><span>당근, 채소 등 정직한 재료. 흙이 묻어도 좋다. 지나치게 스타일링 금지 — 리얼함이 핵심</span></div>
-        <div class="cl-badge badge-key">KEY</div>
-      </div>
-      <div class="cl-item" onclick="toggleCL(this)">
-        <div class="cl-box">✓</div>
-        <div class="cl-text"><strong>샘킴 인물 컷 — 카메라 응시 여부 결정</strong><span>직시하면 선언적 / 외면하면 다큐적. 연출 의도 확정 후 배우에게 사전 안내</span></div>
-        <div class="cl-badge badge-must">MUST</div>
-      </div>
-      <div class="cl-item" onclick="toggleCL(this)">
-        <div class="cl-box">✓</div>
-        <div class="cl-text"><strong>칼질 클로즈업 — "정직한 손"</strong><span>빠른 칼질 X. 느리고 정확한 칼질. 리듬보다 무게감. 슬로모 활용 검토</span></div>
-        <div class="cl-badge badge-key">KEY</div>
-      </div>
-      <div class="cl-item" onclick="toggleCL(this)">
-        <div class="cl-box">✓</div>
-        <div class="cl-text"><strong>자막 타이밍 — "유니세프 크루가 된다는 건 –"</strong><span>컷 전환 직후 자막 등장. 셰프 대사 직전에 끊기는 구조. 편집에서 확인 필요</span></div>
-        <div class="cl-badge badge-prep">PREP</div>
-      </div>
-      <div class="cl-item" onclick="toggleCL(this)">
-        <div class="cl-box">✓</div>
-        <div class="cl-text"><strong>"We Are UNICEF CREW" 로고 컷</strong><span>흑백 배경에 UNICEF 블루 로고 등장. 이 순간만 컬러 복원. 전환 효과 방식 편집팀과 사전 합의</span></div>
-        <div class="cl-badge badge-must">MUST</div>
-      </div>
-    </div>
-
-    <!-- KIM HEE EUN -->
-    <div class="callout dark" style="margin-bottom:14px;">
-      <div class="callout-label">SCENE A-2 — 김희은 편</div>
-      <strong>핵심 감정: 집중 속의 따뜻함. 디테일이 미래를 만든다.</strong>
-    </div>
-
-    <div class="cl-list" style="margin-bottom:20px;">
-      <div class="cl-item" onclick="toggleCL(this)">
-        <div class="cl-box">✓</div>
-        <div class="cl-text"><strong>팬 불꽃 씬 — 역동성의 핵심</strong><span>불꽃이 피어오르는 순간 슬로모 검토. 흑백에서 불꽃의 그레이 그라데이션이 핵심 시각 요소</span></div>
-        <div class="cl-badge badge-key">KEY</div>
-      </div>
-      <div class="cl-item" onclick="toggleCL(this)">
-        <div class="cl-box">✓</div>
-        <div class="cl-text"><strong>눈빛 클로즈업 — 집중하는 눈</strong><span>요리를 바라보는 눈. 카메라 아님. 프로페셔널의 집중력 표현. 아이라인 반사광 체크</span></div>
-        <div class="cl-badge badge-key">KEY</div>
-      </div>
-      <div class="cl-item" onclick="toggleCL(this)">
-        <div class="cl-box">✓</div>
-        <div class="cl-text"><strong>플레이팅 디테일 클로즈업</strong><span>핀셋으로 마이크로 허브 올리는 손. 극도로 얕은 DOF. T1.8 검토. 포커스 풀러 집중 구간</span></div>
-        <div class="cl-badge badge-must">MUST</div>
-      </div>
-      <div class="cl-item" onclick="toggleCL(this)">
-        <div class="cl-box">✓</div>
-        <div class="cl-text"><strong>"누군가에게 내일을 꿈꾸게" — 카피 감정 전달</strong><span>김희은 대사 시 약간의 여운 포즈. 너무 빠르게 말하면 감정 죽음. 여유 있는 페이스 연출</span></div>
-        <div class="cl-badge badge-prep">PREP</div>
-      </div>
-    </div>
-
-    <!-- YU YONG WOOK -->
-    <div class="callout dark" style="margin-bottom:14px;">
-      <div class="callout-label">SCENE A-3 — 유용욱 편</div>
-      <strong>핵심 감정: 강렬한 에너지 → 내면의 온기. 불과 진심.</strong>
-    </div>
-
-    <div class="cl-list" style="margin-bottom:20px;">
-      <div class="cl-item" onclick="toggleCL(this)">
-        <div class="cl-box">✓</div>
-        <div class="cl-text"><strong>그릴 불꽃 — 이 편의 시각적 심볼</strong><span>고기 굽는 불꽃이 유용욱의 얼굴을 비추는 구도. 흑백에서 불빛의 콘트라스트가 극적 효과 극대화</span></div>
-        <div class="cl-badge badge-key">KEY</div>
-      </div>
-      <div class="cl-item" onclick="toggleCL(this)">
-        <div class="cl-box">✓</div>
-        <div class="cl-text"><strong>얼굴 클로즈업 — 열기를 견디는 표정</strong><span>땀, 집중, 불빛 반사. 이 장면이 "뜨거운 열기를 견디는 진심" 카피와 싱크. 과도한 메이크업 지양</span></div>
-        <div class="cl-badge badge-must">MUST</div>
-      </div>
-      <div class="cl-item" onclick="toggleCL(this)">
-        <div class="cl-box">✓</div>
-        <div class="cl-text"><strong>연기/스모크 활용 여부 결정</strong><span>자연 그릴 연기만? 스모크 머신 추가? 흑백에서 연기 텍스처 매우 강력한 시각 요소</span></div>
-        <div class="cl-badge badge-prep">PREP</div>
-      </div>
-      <div class="cl-item" onclick="toggleCL(this)">
-        <div class="cl-box">✓</div>
-        <div class="cl-text"><strong>크루들과의 협업 씬 (단체 컷)</strong><span>마지막 슬라이드의 주방 팀 씬. 유용욱이 팀에게 지시하는 장면 → "We Are UNICEF CREW"로 연결</span></div>
-        <div class="cl-badge badge-key">KEY</div>
-      </div>
-      <div class="cl-item" onclick="toggleCL(this)">
-        <div class="cl-box">✓</div>
-        <div class="cl-text"><strong>엔딩 NA "지금 유니세프 크루에 동참해주세요" 처리</strong><span>로고 컷으로 넘어가기 전 유용욱의 카메라 응시 또는 로고 직컷? 연출 의도 확정</span></div>
-        <div class="cl-badge badge-must">MUST</div>
-      </div>
-    </div>
-
-  </div>
-
-</div><!-- /phase-scene -->
-
-<div class="section-divider"></div>
-
-<!-- ══ PHASE: SHOOT ══ -->
-<div class="phase-section show" id="phase-shoot">
-
-  <div class="section">
-    <div class="section-header">
-      <div class="section-num">08</div>
-      <div class="section-title">촬영 당일 — 연출감독 플로우</div>
-      <div class="section-tag">SHOOT DAY</div>
-    </div>
-
-    <div class="grid-2">
-      <div>
-        <div class="card" style="margin-bottom:14px;">
-          <div class="card-title">콜타임 이전 — 연출감독 준비</div>
-          <div class="cl-list">
-            <div class="cl-item" onclick="toggleCL(this)">
-              <div class="cl-box">✓</div>
-              <div class="cl-text"><strong>쇼트리스트 출력 & 우선순위 표시</strong><span>MUST 컷 / WANT 컷 / 시간 나면 컷 3단계 분류</span></div>
-            </div>
-            <div class="cl-item" onclick="toggleCL(this)">
-              <div class="cl-box">✓</div>
-              <div class="cl-text"><strong>각 셰프에게 카피 전달 & 톤 브리핑</strong><span>연기 지시 전에 "왜 이 대사인지"를 셰프가 이해해야 자연스럽게 나옴</span></div>
-            </div>
-            <div class="cl-item" onclick="toggleCL(this)">
-              <div class="cl-box">✓</div>
-              <div class="cl-text"><strong>촬영감독과 첫 컷 노출·WB 사전 합의</strong><span>흑백 처리 의도와 그레이딩 방향 공유</span></div>
-            </div>
-            <div class="cl-item" onclick="toggleCL(this)">
-              <div class="cl-box">✓</div>
-              <div class="cl-text"><strong>클라이언트 온셋 여부 확인</strong><span>유니세프 담당자 현장 참석 시 컨펌 라인 사전 설정</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <div class="card" style="margin-bottom:14px;">
-          <div class="card-title">매 씬 시작 전 — 연출감독 체크</div>
-          <div class="cl-list">
-            <div class="cl-item" onclick="toggleCL(this)">
-              <div class="cl-box">✓</div>
-              <div class="cl-text"><strong>쇼트리스트 대비 현재 컷 확인</strong><span>몇 컷 남았는지, 시간 내 가능한지 리얼타임 체크</span></div>
-            </div>
-            <div class="cl-item" onclick="toggleCL(this)">
-              <div class="cl-box">✓</div>
-              <div class="cl-text"><strong>연출 모니터 LUT 화면 확인</strong><span>흑백 처리 미리보기 가능하면 클라이언트에게 보여주기</span></div>
-            </div>
-            <div class="cl-item" onclick="toggleCL(this)">
-              <div class="cl-box">✓</div>
-              <div class="cl-text"><strong>셰프 컨디션 & 집중도 체크</strong><span>주방 작업 중 피로도 높음. 중요 컷은 초반에 배치</span></div>
-            </div>
-            <div class="cl-item" onclick="toggleCL(this)">
-              <div class="cl-box">✓</div>
-              <div class="cl-text"><strong>"OK 테이크" 즉시 메모</strong><span>나중에 편집팀에 전달할 테이크 넘버 현장 메모 필수</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">촬영 당일 타임라인 — 이상적 순서</div>
-      <div class="timeline" style="margin-top:8px;">
-        <div class="tl-item">
-          <div class="tl-time">콜타임 + 0min</div>
-          <div class="tl-title">현장 스캔 & 조명 협의</div>
-          <div class="tl-body">조명팀 세팅 보면서 첫 씬 구도 머릿속 시뮬레이션. 문제 있으면 이 시점에 발견해야 함.</div>
-        </div>
-        <div class="tl-item key">
-          <div class="tl-time">콜타임 + 30~45min</div>
-          <div class="tl-title">셰프 브리핑 — 이 시간이 가장 중요</div>
-          <div class="tl-body">셰프와 1:1로 카피의 의미를 대화한다. "이 대사를 왜 당신이 말해야 하는지"를 함께 찾는 과정. 광고 지시가 아니라 대화. 이 시간이 길수록 촬영이 빨라진다.</div>
-        </div>
-        <div class="tl-item key">
-          <div class="tl-time">콜타임 + 1hr~</div>
-          <div class="tl-title">MUST 컷 먼저 — 인물 대사 컷</div>
-          <div class="tl-body">셰프의 에너지가 가장 높을 때 핵심 대사 컷을 확보한다. 이후 식재료·클로즈업·인서트 컷은 셰프 없이도 찍을 수 있다.</div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-time">중반</div>
-          <div class="tl-title">요리 액션 컷 & 클로즈업</div>
-          <div class="tl-body">칼질, 불꽃, 플레이팅. 여러 테이크 촬영. 카메라 사이즈 다양하게 확보. 편집에서 선택지가 많을수록 좋다.</div>
-        </div>
-        <div class="tl-item good">
-          <div class="tl-time">후반</div>
-          <div class="tl-title">UNICEF CREW 뱃지 & 로고 컷</div>
-          <div class="tl-body">흑백→컬러 전환의 핵심 컷. 뱃지가 카메라에 향하는 방향, 빛 반사 확인. 이 컷이 편집에서 감정 피크 포인트.</div>
-        </div>
-        <div class="tl-item warn">
-          <div class="tl-time">랩 전</div>
-          <div class="tl-title">보험 컷 체크</div>
-          <div class="tl-body">오늘 찍은 컷 중 불안한 것 있으면 장비 해체 전에 리슈팅. 셰프에게 "한 번만 더" 요청할 수 있는 마지막 타이밍.</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="callout blue" style="margin-top:14px;">
-      <div class="callout-label">연출 핵심 팁</div>
-      셰프들은 배우가 아니다. <strong>대사를 외워서 말하게 하지 말고, 자신의 언어로 같은 내용을 말하게 하라.</strong> 카피는 방향이지 스크립트가 아니다. 최종 편집에서 자막으로 정리하면 되므로, 현장에서는 진정성 있는 감정을 우선으로.
-    </div>
-
-  </div>
-
-</div><!-- /phase-shoot -->
-
-<div class="section-divider"></div>
-
-<!-- ══ PHASE: POST ══ -->
-<div class="phase-section show" id="phase-post">
-
-  <div class="section">
-    <div class="section-header">
-      <div class="section-num">09</div>
-      <div class="section-title">후반작업 — 연출감독 관여 포인트</div>
-      <div class="section-tag">POST-PRODUCTION</div>
-    </div>
-
-    <div class="grid-2">
-      <div>
-        <div class="card" style="margin-bottom:14px;">
-          <div class="card-title">편집 방향 지시 체크리스트</div>
-          <div class="cl-list">
-            <div class="cl-item" onclick="toggleCL(this)">
-              <div class="cl-box">✓</div>
-              <div class="cl-text"><strong>흑백→컬러 전환 타이밍 & 방식 결정</strong><span>하드컷? 디졸브? UNICEF 블루가 서서히 스며드는 방식? 편집팀과 테스트 컷 먼저</span></div>
-              <div class="cl-badge badge-must">MUST</div>
-            </div>
-            <div class="cl-item" onclick="toggleCL(this)">
-              <div class="cl-box">✓</div>
-              <div class="cl-text"><strong>편집 리듬 — 대사 간 여백 확인</strong><span>카피가 짧고 강하다. 컷 사이 숨쉬는 공간 필요. 너무 빠른 편집 경계</span></div>
-              <div class="cl-badge badge-key">KEY</div>
-            </div>
-            <div class="cl-item" onclick="toggleCL(this)">
-              <div class="cl-box">✓</div>
-              <div class="cl-text"><strong>3편 편집 버전 일관성 유지</strong><span>편집 스타일, 자막 폰트/타이밍, 음악 톤이 3편 공통으로 유지되는지</span></div>
-              <div class="cl-badge badge-key">KEY</div>
-            </div>
-            <div class="cl-item" onclick="toggleCL(this)">
-              <div class="cl-box">✓</div>
-              <div class="cl-text"><strong>NA 목소리 캐스팅 & 톤 결정</strong><span>중성적 권위? 따뜻한 중년? "프로정신" 카피에 맞는 목소리. 클라이언트 컨펌 필요</span></div>
-              <div class="cl-badge badge-prep">PREP</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <div class="card" style="margin-bottom:14px;">
-          <div class="card-title">컬러그레이딩 지시 포인트</div>
-          <div class="cl-list">
-            <div class="cl-item" onclick="toggleCL(this)">
-              <div class="cl-box">✓</div>
-              <div class="cl-text"><strong>흑백 처리 — 완전 탈색 vs 은염 느낌</strong><span>완전 흑백보다 은염 필름 감이 고급스러움. 섀도우를 완전 블랙으로 밀지 않는 것 검토</span></div>
-              <div class="cl-badge badge-key">KEY</div>
-            </div>
-            <div class="cl-item" onclick="toggleCL(this)">
-              <div class="cl-box">✓</div>
-              <div class="cl-text"><strong>불꽃·조리 씬 — 다이나믹레인지 확인</strong><span>흑백 변환 후 불꽃 하이라이트 클리핑 여부 재확인. 컬러 촬영 시 여유 있게 확보됨</span></div>
-              <div class="cl-badge badge-prep">PREP</div>
-            </div>
-            <div class="cl-item" onclick="toggleCL(this)">
-              <div class="cl-box">✓</div>
-              <div class="cl-text"><strong>UNICEF 블루 컬러 정확도</strong><span>유니세프 CI 블루(Pantone 279C / #1CABE2) 정확히 재현. 편차 발생 시 CI 담당자 확인</span></div>
-              <div class="cl-badge badge-must">MUST</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="sticky" style="margin-bottom:16px;">
-      최종 납품 전 반드시 확인: <strong>소셜 세로 컷(9:16)</strong>이 필요하다면 편집 단계부터 Safe Zone을 고려한 프레임 구성이 필요하다. TV CM 기준으로 편집된 후 세로 변환은 크롭 손실이 크다. 사전에 클라이언트와 버전 종류 최종 확인할 것.
-    </div>
-
-    <div class="card">
-      <div class="card-title">납품 버전별 체크</div>
-      <table class="data-table">
-        <thead>
-          <tr><th>버전</th><th>러닝타임</th><th>특이사항</th><th>컨펌</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="td-key">TV CM (지상파)</td>
-            <td>30초 / 15초 컷다운</td>
-            <td>BT.709 납품. 방심위 심의 일정 확인</td>
-            <td><span class="pill pill-gold">미확인</span></td>
-          </tr>
-          <tr>
-            <td class="td-key">디지털 풀버전</td>
-            <td>60~90초 (3편 합본 또는 각편)</td>
-            <td>YouTube/인스타 최적화. 자막 SRT 파일 별도</td>
-            <td><span class="pill pill-gold">미확인</span></td>
-          </tr>
-          <tr>
-            <td class="td-key">소셜 세로컷</td>
-            <td>15초 / 편당 1개</td>
-            <td>9:16 Safe Zone 편집. 인스타 릴스/틱톡</td>
-            <td><span class="pill pill-gold">미확인</span></td>
-          </tr>
-          <tr>
-            <td class="td-key">마스터파일</td>
-            <td>원본 전체</td>
-            <td>S-Log3 원본 보관. 유니세프 아카이브용</td>
-            <td><span class="pill pill-gold">미확인</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-</div><!-- /phase-post -->
 
 </div><!-- /main -->
 
 <script>
-// ── Checklist toggle ──
-function toggleCL(el) {
-  el.classList.toggle('checked');
-  updateProgress();
-}
+  // ===== COPY A/B TOGGLE =====
+  function switchCopy(ver) {
+    document.getElementById('copy-panel-A').style.display = ver === 'A' ? 'block' : 'none';
+    document.getElementById('copy-panel-B').style.display = ver === 'B' ? 'block' : 'none';
+    document.getElementById('copy-tab-A').style.background = ver === 'A' ? '#009EDB' : '#fff';
+    document.getElementById('copy-tab-A').style.color = ver === 'A' ? '#fff' : '#009EDB';
+    document.getElementById('copy-tab-B').style.background = ver === 'B' ? '#009EDB' : '#fff';
+    document.getElementById('copy-tab-B').style.color = ver === 'B' ? '#fff' : '#009EDB';
+  }
 
-function updateProgress() {
-  const all = document.querySelectorAll('.cl-item');
-  const done = document.querySelectorAll('.cl-item.checked');
-  const pct = all.length ? Math.round(done.length / all.length * 100) : 0;
-  document.getElementById('prog-fill').style.width = pct + '%';
-  document.getElementById('prog-pct').textContent = pct + '%';
-}
+  // ===== TAB SWITCHING =====
+  function switchTab(tabName) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + tabName).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
 
-// ── Phase filter ──
-const phaseMap = {
-  concept:  ['phase-concept'],
-  pre:      ['phase-pre'],
-  scene:    ['phase-scene'],
-  schedule: ['phase-schedule'],
-  deliver:  ['phase-deliver'],
-  shoot:    ['phase-shoot'],
-  post:     ['phase-post'],
-  all:      ['phase-concept', 'phase-pre', 'phase-scene', 'phase-schedule', 'phase-deliver', 'phase-shoot', 'phase-post']
-};
+  // ===== CHECKLIST LOGIC =====
+  let videoDone = 0, videoTotal = 4;
+  let stillDone = 0, stillTotal = 3;
 
-function showPhase(id, el) {
-  document.querySelectorAll('.phase-pill').forEach(p => p.classList.remove('active'));
-  el.classList.add('active');
+  function updateCheck(cb, itemId, type) {
+    const item = document.getElementById(itemId);
+    if (cb.checked) {
+      item.classList.add('checked');
+      if (type === 'video') videoDone++;
+      else stillDone++;
+    } else {
+      item.classList.remove('checked');
+      if (type === 'video') videoDone--;
+      else stillDone--;
+    }
+    updateProgress();
+  }
 
-  const allSections = ['phase-concept','phase-pre','phase-scene','phase-schedule','phase-deliver','phase-shoot','phase-post'];
-  const toShow = phaseMap[id] || allSections;
+  function updateProgress() {
+    // Video
+    const vPct = (videoDone / videoTotal) * 100;
+    document.getElementById('video-progress-bar').style.width = vPct + '%';
+    document.getElementById('video-progress-label').textContent = videoDone + ' / ' + videoTotal;
+    document.getElementById('video-count').textContent = videoDone + '/' + videoTotal;
 
-  allSections.forEach(s => {
-    const el = document.getElementById(s);
-    if (el) el.classList.toggle('show', toShow.includes(s));
-  });
+    // Still
+    const sPct = (stillDone / stillTotal) * 100;
+    document.getElementById('still-progress-bar').style.width = sPct + '%';
+    document.getElementById('still-progress-label').textContent = stillDone + ' / ' + stillTotal;
+    document.getElementById('still-count').textContent = stillDone + '/' + stillTotal;
 
-  // Also hide/show dividers
-  const dividers = document.querySelectorAll('.section-divider');
-  dividers.forEach(d => d.style.display = (id === 'all') ? 'block' : 'none');
-
-  window.scrollTo({ top: 200, behavior: 'smooth' });
-}
-
-updateProgress();
+    // Overall
+    const totalDone = videoDone + stillDone;
+    const totalItems = videoTotal + stillTotal;
+    const overallPct = (totalDone / totalItems) * 100;
+    document.getElementById('overall-pct').textContent = Math.round(overallPct) + '%';
+    document.getElementById('overall-label').textContent = totalDone + ' / ' + totalItems + ' 완료';
+    const circumference = 314.16;
+    const dashOffset = circumference - (circumference * overallPct / 100);
+    document.getElementById('overall-circle').style.strokeDashoffset = dashOffset;
+  }
 </script>
 </body>
 </html>
